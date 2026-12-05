@@ -2,7 +2,7 @@
 
 Two jobs, both with a deterministic fallback in career.py/app.py:
   parse_cv: CV text -> {skills, years}; skills are forced into the dictionary, so nothing can be invented.
-  explain:  precomputed match numbers -> short roadmap text; the prompt forbids new numbers.
+  plan:     precomputed match numbers -> summary + per-skill hints; prompt forbids new numbers, keys are forced into the missing-skill list.
 Every function returns None on any failure (no key, quota, timeout, bad JSON); callers then use the fallback.
 ponytail: one provider, process-wide in-memory daily cap (resets on restart). Add a second provider or a
 shared store only if the public deployment actually hits quota.
@@ -65,17 +65,20 @@ def parse_cv(key, cv_text, skill_names):
         return None
 
 
-def explain(key, facts):
-    """facts: plain-text summary of the computed match. Returns markdown or None."""
+def plan(key, facts, skills):
+    """facts: plain-text summary of the computed match; skills: the missing skills to annotate.
+    Returns {"summary": str, "hints": {skill: "why + practice project"}} or None. Hint keys are forced into `skills`."""
     if not key or not take_budget():
         return None
-    system = ("You are a career coach for Vietnamese job seekers. Write in the language of the user's skills "
-              "message context: Vietnamese. Use ONLY the facts provided. Do not add any number, percentage, "
-              "salary, company or skill that is not in the facts. Format: 2-sentence assessment, then a "
-              "numbered learning plan (one line per skill, in the given phase order, say why it matters and "
-              "one concrete practice project), then one sentence of encouragement. Max 220 words.")
+    system = ("You are a career coach for Vietnamese job seekers. Use ONLY the facts provided; never add a number, "
+              "percentage, salary, company or skill that is not in the facts. Reply with JSON only: "
+              '{"summary": "2 sentences assessing the match, in Vietnamese", "hints": {"<skill>": "one sentence in '
+              'Vietnamese: why it matters for this role + one concrete practice project (max 25 words)"}}. '
+              "Hint keys must be copied exactly from this list: " + "; ".join(skills))
     try:
-        return _call(key, system, facts[:4000], False).strip() or None
+        d = json.loads(_call(key, system, facts[:4000], True))
+        hints = {k: str(v)[:300] for k, v in (d.get("hints") or {}).items() if k in set(skills)}
+        return {"summary": str(d.get("summary", ""))[:600], "hints": hints}
     except Exception:
         return None
 
@@ -91,8 +94,10 @@ if __name__ == "__main__":
     assert parse_cv("k", "cv", ["Python"]) is None
     assert parse_cv("", "cv", ["Python"]) is None
     _call = lambda *a, **k: (_ for _ in ()).throw(OSError("quota"))
-    assert explain("k", "facts") is None
+    assert plan("k", "facts", ["SQL"]) is None
+    _call = lambda *a, **k: '{"summary": "ok", "hints": {"SQL": "học", "Fake": "bịa"}}'
+    assert plan("k", "f", ["SQL"]) == {"summary": "ok", "hints": {"SQL": "học"}}
     _budget.update(day=time.strftime("%Y-%m-%d"), n=DAILY_CAP)
     _call = _orig
-    assert explain("k", "facts") is None, "daily cap must stop calls"
+    assert plan("k", "facts", ["SQL"]) is None, "daily cap must stop calls"
     print("llm ok")
