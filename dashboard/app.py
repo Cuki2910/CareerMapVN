@@ -6,6 +6,7 @@ vn_provinces.geojson (34 provinces after the 2025 merger, simplified from
 thanglequoc/vietnamese-provinces-database, MIT; includes Hoàng Sa and Trường Sa).
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,9 @@ import plotly.express as px
 import plotly.graph_objects as go
 import statsmodels.formula.api as smf
 import streamlit as st
+
+import career
+import llm
 
 HERE = Path(__file__).parent
 REPO = "https://github.com/Cuki2910/CareerMapVN"
@@ -54,6 +58,13 @@ NO_DATA = "#ecebe6"
 SOURCES = {"vietjobs": "VietJobs (Jul–Oct 2025)", "topcv_crawl": "TopCV crawl (Nov 2026)"}
 NOT_CONCRETE = {"sk_Excel", "sk_Google Sheets", "sk_Data analysis (generic)"}
 GRID = "#e6e5e0"
+AI_PER_SESSION = 4
+SAMPLE_CV = """Nguyễn Văn A - Business Intelligence Analyst
+Kinh nghiệm: 2 năm tại một công ty thương mại điện tử.
+- Viết truy vấn SQL (PostgreSQL) và Python (pandas) để làm sạch dữ liệu bán hàng.
+- Xây dựng dashboard bằng Power BI cho ban giám đốc, báo cáo doanh thu hàng tuần bằng Excel nâng cao (VBA).
+- Phân tích A/B test cho chiến dịch khuyến mãi; dùng Google Analytics theo dõi hành vi khách hàng.
+Học vấn: Cử nhân Kinh tế, môn Thống kê ứng dụng."""
 
 st.set_page_config(page_title="CareerMapVN", page_icon="📊", layout="wide")
 
@@ -206,8 +217,9 @@ c4.metric("Salary disclosed", f"{len(sal) / len(f):.0%}" if len(f) else "–",
           help="Others say 'Thoả thuận' (negotiable).")
 c5.metric("Median skills per ad", f"{f.skill_count.median():.0f}" if len(f) else "–")
 
-map_tab, overview, skills_tab, salary_tab, estimator, explore, about = st.tabs(
-    ["Map", "Roles & industries", "Skills", "Salary", "Salary estimator", "Explore postings", "About the data"])
+map_tab, overview, skills_tab, salary_tab, estimator, matcher, explore, about = st.tabs(
+    ["Map", "Roles & industries", "Skills", "Salary", "Salary estimator", "Career match", "Explore postings",
+     "About the data"])
 
 # ---------- map ----------
 CONCRETE = [s for s in SKILLS if s not in NOT_CONCRETE]
@@ -510,6 +522,102 @@ with estimator:
     show(fig, eff.round(3), "effects", height=40 * len(groups) + 140)
     st.caption("Associations in advertised salaries, not causal effects. Ads that hide their salary are not "
                "in the model, and 2026 TopCV is used as the reference market.")
+
+# ---------- career match ----------
+with matcher:
+    st.write("Upload or paste your CV, or just pick your skills. We compare them with what Vietnamese employers ask "
+             "for in each role and show the best fits plus a learning roadmap. Uses all postings, ignoring the "
+             "sidebar filters. Your CV is processed in memory and never stored; it only leaves the app if you tick the AI option.")
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    except Exception:  # no secrets file
+        api_key = os.environ.get("GEMINI_API_KEY")
+    st.button("Try a sample CV", on_click=lambda: st.session_state.update(cv_text=SAMPLE_CV))
+    up = st.file_uploader("CV (PDF or TXT)", type=["pdf", "txt"])
+    cv = st.text_area("…or paste CV text", height=120, key="cv_text")
+    if up is not None:
+        try:
+            cv = up.getvalue().decode("utf-8", "ignore") if up.name.endswith(".txt") else career.pdf_text(up)
+        except Exception as e:  # missing pypdf or unreadable PDF: fall back to pasted text
+            st.warning(f"Could not read the file ({type(e).__name__}); paste the text instead.")
+    names = sorted(s[3:] for s in SKILLS)
+    cv_id = hash(cv)
+    use_ai = False
+    if api_key:
+        use_ai = st.checkbox("Use AI (Google Gemini) to read my CV and write my roadmap",
+                             help="Emails, phone numbers and links are removed first, but names and employers are "
+                                  "not. Don't include anything you wouldn't want a third party to see. Off = "
+                                  "keyword matching only, nothing leaves this app.")
+    ai = st.session_state.get("ai_cv", {})
+    if use_ai and cv.strip() and ai.get("id") != cv_id and st.session_state.get("ai_calls", 0) < AI_PER_SESSION:
+        if st.button("Read my CV with AI"):
+            st.session_state.ai_calls = st.session_state.get("ai_calls", 0) + 1
+            with st.spinner("Reading your CV…"):
+                got = llm.parse_cv(api_key, cv, names)
+            if got:
+                st.session_state.ai_cv = ai = {"id": cv_id, **got}
+            else:
+                st.warning("AI is unavailable right now; using keyword matching instead.")
+    ai = ai if ai.get("id") == cv_id else {}
+    detected = ai["skills"] if ai else career.detect_skills(cv) if cv.strip() else []
+    if cv.strip():
+        st.caption(f"Detected {len(detected)} skills from the CV ({'AI' if ai else 'keywords'}). "
+                   "Edit the list below if something is missing.")
+    a, b = st.columns([3, 1])
+    have = a.multiselect("Your skills", names, default=detected, key=f"have_{cv_id}_{bool(ai)}")
+    my_exp = b.number_input("Years of experience", 0.0, 30.0, float(ai.get("years") or 0.0), 0.5,
+                            key=f"exp_{cv_id}_{bool(ai)}")
+    if not have:
+        st.info("Add at least one skill to see matches.")
+    else:
+        ranked = career.rank_roles(career.role_profiles(df, SKILLS, MIN_N), have)
+        top = pd.DataFrame({"Role": [ROLE.get(r["role"], r["role"]) for r in ranked],
+                            "Match": [r["score"] for r in ranked], "Ads": [r["n"] for r in ranked]})
+        fig = px.bar(top.head(8).iloc[::-1], x="Match", y="Role", text=top.head(8).iloc[::-1].Match.map("{:.0%}".format),
+                     title="How well your skills cover what each role asks for")
+        fig.update_xaxes(tickformat=".0%", range=[0, 1])
+        show(fig, top.round(3), "match", height=420)
+        pick = st.selectbox("Roadmap for", [r["role"] for r in ranked], format_func=lambda r: ROLE.get(r, r))
+        r = next(x for x in ranked if x["role"] == pick)
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Skill match", f"{r['score']:.0%}")
+        m2.metric("Typical experience asked", f"{r['exp']:.1f} yrs",
+                  f"{my_exp - r['exp']:+.1f} yrs vs you", delta_color="normal")
+        m3.metric("Median advertised salary", million(r["salary"]) if pd.notna(r["salary"]) else "–")
+        if len(r["matched"]):
+            st.success("You already have: " + ", ".join(f"{k} ({v:.0%})" for k, v in r["matched"].items()))
+        steps = career.roadmap(r["missing"])
+        if not steps:
+            st.balloons() if r["score"] > 0.99 else st.info("No major skill gaps for this role.")
+        for title, part in steps:
+            with st.expander(title, expanded=True):
+                for k, v in part.items():
+                    st.markdown(f"- **{k}**: named in {v:.0%} of {ROLE.get(pick, pick)} ads")
+        if use_ai:
+            facts = (f"Target role: {ROLE.get(pick, pick)}. Skill match: {r['score']:.0%}. "
+                     f"Typical experience asked: {r['exp']:.1f} years; the user has {my_exp:.1f}. "
+                     f"Median advertised salary: {million(r['salary']) if pd.notna(r['salary']) else 'n/a'}. "
+                     "Skills the user has (share of ads naming it): "
+                     + ", ".join(f"{k} {v:.0%}" for k, v in r["matched"].items()) + ". Missing skills by phase: "
+                     + " | ".join(f"{t}: " + ", ".join(f"{k} {v:.0%}" for k, v in part.items()) for t, part in steps))
+            fid = (facts, "vi")
+            if st.session_state.get("ai_plan", (None,))[0] != fid and st.session_state.get("ai_calls", 0) < AI_PER_SESSION:
+                if st.button("Write my roadmap with AI"):
+                    st.session_state.ai_calls = st.session_state.get("ai_calls", 0) + 1
+                    with st.spinner("Writing your roadmap…"):
+                        text = llm.explain(api_key, facts)
+                    if text:
+                        st.session_state.ai_plan = (fid, text)
+                    else:
+                        st.warning("AI is unavailable right now; the roadmap above is computed from the data.")
+            if st.session_state.get("ai_plan", (None,))[0] == fid:
+                st.markdown(st.session_state.ai_plan[1])
+                st.caption("Written by AI from the numbers above; the percentages are from the job ads.")
+            elif st.session_state.get("ai_calls", 0) >= AI_PER_SESSION:
+                st.caption("AI limit for this session reached; everything else still works.")
+        st.caption(f"Based on the {r['n']:,} {ROLE.get(pick, pick)} ads in the dataset. Skills are detected "
+                   "by keyword, so a skill phrased unusually on your CV may be missed; add it by hand. This is a "
+                   "guide to what employers ask for, not a prediction of hiring outcomes.")
 
 # ---------- explore ----------
 with explore:
