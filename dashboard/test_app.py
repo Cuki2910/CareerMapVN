@@ -25,6 +25,14 @@ at.sidebar.multiselect[0].set_value(["Data role"]); check("tier")
 for metric in ["Number of postings", "Share requiring a skill", "Median advertised salary"]:
     at.selectbox[0].set_value(metric); check(metric)                     # map colour metric
 
+# Career match tab: pasted CV -> detected skills -> ranked roles
+at.text_area[0].set_value("Python, SQL, Power BI, machine learning"); check("cv")
+mine = next(m for m in at.multiselect if m.label == "Your skills")
+assert {"Python", "SQL", "Power BI", "Machine learning"} <= set(mine.value), mine.value
+next(b for b in at.button if b.label == "Try a sample CV").click(); check("sample cv")
+mine = next(m for m in at.multiselect if m.label == "Your skills")
+assert {"SQL", "Power BI", "A/B testing"} <= set(mine.value), mine.value
+assert not [c for c in at.checkbox if "AI" in c.label], "AI option must be hidden without an API key"
 at.sidebar.multiselect[3].set_value(["Qlik", "PyTorch", "SAS"]); check("empty")  # empty -> warning
 assert at.warning, "expected an empty-filter warning"
 print("dashboard ok")
