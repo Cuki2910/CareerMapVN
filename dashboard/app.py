@@ -589,32 +589,38 @@ with matcher:
         steps = career.roadmap(r["missing"])
         if not steps:
             st.balloons() if r["score"] > 0.99 else st.info("No major skill gaps for this role.")
-        for title, part in steps:
-            with st.expander(title, expanded=True):
-                for k, v in part.items():
-                    st.markdown(f"- **{k}**: named in {v:.0%} of {ROLE.get(pick, pick)} ads")
-        if use_ai:
-            facts = (f"Target role: {ROLE.get(pick, pick)}. Skill match: {r['score']:.0%}. "
-                     f"Typical experience asked: {r['exp']:.1f} years; the user has {my_exp:.1f}. "
-                     f"Median advertised salary: {million(r['salary']) if pd.notna(r['salary']) else 'n/a'}. "
-                     "Skills the user has (share of ads naming it): "
-                     + ", ".join(f"{k} {v:.0%}" for k, v in r["matched"].items()) + ". Missing skills by phase: "
-                     + " | ".join(f"{t}: " + ", ".join(f"{k} {v:.0%}" for k, v in part.items()) for t, part in steps))
+        facts = (f"Target role: {ROLE.get(pick, pick)}. Skill match: {r['score']:.0%}. "
+                 f"Typical experience asked: {r['exp']:.1f} years; the user has {my_exp:.1f}. "
+                 f"Median advertised salary: {million(r['salary']) if pd.notna(r['salary']) else 'n/a'}. "
+                 "Skills the user has (share of ads naming it): "
+                 + ", ".join(f"{k} {v:.0%}" for k, v in r["matched"].items()) + ". Missing skills by phase: "
+                 + " | ".join(f"{t}: " + ", ".join(f"{k} {v:.0%}" for k, v in part.items()) for t, part in steps))
+        missing_skills = [k for _, part in steps for k in part.index]
+        plan = {}
+        if use_ai and steps:
             fid = (facts, "vi")
             if st.session_state.get("ai_plan", (None,))[0] != fid and st.session_state.get("ai_calls", 0) < AI_PER_SESSION:
-                if st.button("Write my roadmap with AI"):
+                if st.button("Add AI tips to my roadmap"):
                     st.session_state.ai_calls = st.session_state.get("ai_calls", 0) + 1
                     with st.spinner("Writing your roadmap…"):
-                        text = llm.explain(api_key, facts)
-                    if text:
-                        st.session_state.ai_plan = (fid, text)
+                        got = llm.plan(api_key, facts, missing_skills)
+                    if got:
+                        st.session_state.ai_plan = (fid, got)
                     else:
-                        st.warning("AI is unavailable right now; the roadmap above is computed from the data.")
+                        st.warning("AI is unavailable right now; the roadmap below is computed from the data.")
             if st.session_state.get("ai_plan", (None,))[0] == fid:
-                st.markdown(st.session_state.ai_plan[1])
-                st.caption("Written by AI from the numbers above; the percentages are from the job ads.")
+                plan = st.session_state.ai_plan[1]
             elif st.session_state.get("ai_calls", 0) >= AI_PER_SESSION:
                 st.caption("AI limit for this session reached; everything else still works.")
+        if plan.get("summary"):
+            st.info(plan["summary"])
+        if steps or len(r["matched"]):
+            marks = career.milestones(r, list(r["matched"].index) + [h for h in have if h not in r["top"].index], steps)
+            st.html(career.gantt_html(r["matched"], steps, marks, career.skill_groups(),
+                                      {k[4:]: v for k, v in GROUP.items()}, plan.get("hints")))
+            st.caption("Columns are learning phases, ordered by how many ads name each skill (the % on each bar). "
+                       "Hover a bar for details" + (" and AI tips (written by AI; the percentages come from the ads)."
+                                                     if plan else ".") + " ★ shows your skill match after each phase.")
         st.caption(f"Based on the {r['n']:,} {ROLE.get(pick, pick)} ads in the dataset. Skills are detected "
                    "by keyword, so a skill phrased unusually on your CV may be missed; add it by hand. This is a "
                    "guide to what employers ask for, not a prediction of hiring outcomes.")
