@@ -214,8 +214,11 @@ Two team members label them independently. `analysis/05_validate.py score` then 
 - **Tier B is a lower bound.** In the recall audit, 7 of 300 random non-candidates were
   data-related (2.3%, roughly 800 postings if scaled to all non-candidates). Almost all are
   tier B marketing jobs that measure campaign KPIs. No tier A posting was missed.
-- **LLM labels are not ground truth.** Precision and recall are reported once the human
-  validation is complete.
+- **LLM labels are not ground truth.** On 150 blind rows labelled by two people, the LLM's
+  data-related (A or B) precision is 0.98 and recall 1.00, and tier accuracy is 0.96, but only
+  on the 113 rows where the humans agree on tier (the easier ones). Human-human κ is moderate
+  for tier (0.62) and role (0.60) and weak for domain (0.36), so use `domain` with care.
+  Full table: [`data/analysis/validation/report.md`](../data/analysis/validation/report.md).
 - **Two sources, two periods.** VietJobs (2025) and TopCV (2026) differ in time and
   portal. Keep `source` as a control variable.
 - **Multi-location ads** count once in each listed province. The listed location is
