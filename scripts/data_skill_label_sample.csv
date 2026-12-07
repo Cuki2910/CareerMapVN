@@ -2,24 +2,24 @@ skill,mentions,predicted,manual_label
 analytics platform,1,adjacent,adjacent
 xử lý dữ liệu,4,core,core
 metabase,8,core,core
-quản lý ngân quỹ,1,unlabelled,excluded
-đọc hiểu bản vẽ kỹ thuật,13,unlabelled,excluded
+quản lý ngân quỹ,1,unlabelled,no
+đọc hiểu bản vẽ kỹ thuật,13,unlabelled,no
 azure,13,unlabelled,core
 data cleaning,1,core,core
 detectron2,1,unlabelled,core
-fastapi,7,unlabelled,excluded
+fastapi,7,unlabelled,no
 machine learning,15,core,core
 database oracle,1,core,core
-luật môi trường,2,unlabelled,excluded
-google,9,unlabelled,excluded
+luật môi trường,2,unlabelled,no
+google,9,unlabelled,no
 data mapping,1,core,core
-illustrator,15,unlabelled,excluded
-premiere pro,17,unlabelled,excluded
+illustrator,15,unlabelled,no
+premiere pro,17,unlabelled,no
 data warehousing,2,core,core
 docker,25,unlabelled,core
 looker studio,8,core,core
 etl/elt pipeline,1,core,core
-dịch vụ khách hàng,1,unlabelled,excluded
+dịch vụ khách hàng,1,unlabelled,no
 pandas,10,core,core
 artificial intelligence,1,unlabelled,core
 data governance,4,core,core
@@ -33,169 +33,169 @@ sql,94,core,core
 hệ quản trị cơ sở dữ liệu,1,core,core
 database,6,core,core
 pivot table,2,adjacent,core
-bảo trì hệ thống điện,3,unlabelled,excluded
-microsoft office,32,excluded,excluded
-jira,6,unlabelled,excluded
-viết tài liệu nghiệp vụ,1,unlabelled,excluded
-final cut pro,3,unlabelled,excluded
+bảo trì hệ thống điện,3,unlabelled,no
+microsoft office,32,excluded,no
+jira,6,unlabelled,no
+viết tài liệu nghiệp vụ,1,unlabelled,no
+final cut pro,3,unlabelled,no
 mongodb,11,core,core
 spark streaming,1,core,core
-microsoft word,10,unlabelled,excluded
+microsoft word,10,unlabelled,no
 data quality,1,core,core
 bảo mật dữ liệu,1,core,adjacent
-ms office,11,excluded,excluded
-kế toán tổng hợp,13,unlabelled,excluded
+ms office,11,excluded,no
+kế toán tổng hợp,13,unlabelled,no
 etl/elt,9,core,core
 gán nhãn dữ liệu,2,core,core
-capcut,31,unlabelled,excluded
+capcut,31,unlabelled,no
 my sql,1,core,core
-sản xuất cà phê,1,unlabelled,excluded
-canva,17,unlabelled,excluded    
+sản xuất cà phê,1,unlabelled,no
+canva,17,unlabelled,no    
 học máy,1,core,core
-lắp đặt hệ thống điện mặt trời,1,unlabelled,excluded
-stl,1,unlabelled,excluded
+lắp đặt hệ thống điện mặt trời,1,unlabelled,no
+stl,1,unlabelled,no
 công cụ phân tích dữ liệu,1,core,core
-làm việc theo dây chuyền,1,unlabelled,excluded
+làm việc theo dây chuyền,1,unlabelled,no
 google analytics 4,1,adjacent,adjacent
-dropshipping,1,unlabelled,excluded
+dropshipping,1,unlabelled,no
 google data studio / looker studio,1,core,core
-powerpoint,50,unlabelled,excluded
+powerpoint,50,unlabelled,no
 python hoặc r,1,core,core
 elasticsearch,5,core,core
 bi tools,4,core,core
 data lake,7,core,core
-lái xe,2,unlabelled,excluded
+lái xe,2,unlabelled,no
 hadoop distributed file system,1,core,core
-3d,2,unlabelled,excluded
+3d,2,unlabelled,no
 ms sql server,1,core,core
 dax,2,unlabelled,core
 tensorflow,14,core,core
-enscape,2,unlabelled,excluded
-macos >= 10.13,1,unlabelled,excluded
+enscape,2,unlabelled,no
+macos >= 10.13,1,unlabelled,no
 deep learning basics,1,core,core
 ai ứng dụng,1,unlabelled,core
-servo,1,unlabelled,excluded
+servo,1,unlabelled,no
 powerbi,3,core,core
-nghiên cứu thị trường,7,unlabelled,excluded
-điện,6,unlabelled,excluded
-zalo,19,unlabelled,excluded
+nghiên cứu thị trường,7,unlabelled,no
+điện,6,unlabelled,no
+zalo,19,unlabelled,no
 data architecture,2,core,core
 etl/elt pipelines,2,core,core
 data lakehouse architectures,1,core,core
-facebook ads,4,unlabelled,excluded
-rest,2,unlabelled,excluded
+facebook ads,4,unlabelled,no
+rest,2,unlabelled,no
 data platforms,1,core,core
-giám sát an toàn lao động,3,unlabelled,excluded
+giám sát an toàn lao động,3,unlabelled,no
 kafka,16,core,core
 aws,14,unlabelled,core
 power query,5,core,core
 sql server,9,core,core
-streaming processing,2,unlabelled,excluded
-phần mềm hỗ trợ thiết kế xây dựng,1,unlabelled,excluded
+streaming processing,2,unlabelled,no
+phần mềm hỗ trợ thiết kế xây dựng,1,unlabelled,no
 các công cụ tính toán và phân tích số liệu,3,core,core
 mysql,10,core,core
 ai agent systems,1,unlabelled,core
-thiết kế và tối ưu công thức,1,unlabelled,excluded
+thiết kế và tối ưu công thức,1,unlabelled,no
 databricks,6,core,core
 data platform,4,core,core
-phần mềm kế toán,20,unlabelled,excluded
+phần mềm kế toán,20,unlabelled,no
 excel,202,adjacent,adjacent
 phân tích dữ liệu,14,core,core
-nx,1,unlabelled,excluded
+nx,1,unlabelled,no
 onnx,3,unlabelled,core
-after effects,23,unlabelled,excluded
-misa,21,unlabelled,excluded
+after effects,23,unlabelled,no
+misa,21,unlabelled,no
 data engineer,1,core,core
 data modeling,9,core,core
-tiktok,16,unlabelled,excluded
-lắp đặt hệ thống điện - nước,1,unlabelled,excluded
+tiktok,16,unlabelled,no
+lắp đặt hệ thống điện - nước,1,unlabelled,no
 mlops,10,unlabelled,core
 google data studio,5,core,core
-bằng lái xe phù hợp,1,unlabelled,excluded
-công cụ đo lường,1,unlabelled,excluded
+bằng lái xe phù hợp,1,unlabelled,no
+công cụ đo lường,1,unlabelled,no
 apache superset,3,core,core
-crm,22,unlabelled,excluded
+crm,22,unlabelled,no
 trực quan hóa dữ liệu,3,core,core
 vector database,6,core,core
-after fx,1,unlabelled,excluded
+after fx,1,unlabelled,no
 power bi,52,core,core
 nosql,13,core,core
 rag,10,unlabelled,core
-gemini,11,unlabelled,excluded
-cinema 4d,2,unlabelled,excluded
+gemini,11,unlabelled,no
+cinema 4d,2,unlabelled,no
 hadoop,9,core,core
 big data,6,core,core
-technical support,1,unlabelled,excluded
-kiểm soát an toàn công đoạn rủi ro cao,1,unlabelled,excluded
+technical support,1,unlabelled,no
+kiểm soát an toàn công đoạn rủi ro cao,1,unlabelled,no
 pyspark,3,core,core
 mongo,2,core,core
-vận hành thiết bị chẩn đoán hình ảnh,1,unlabelled,excluded
+vận hành thiết bị chẩn đoán hình ảnh,1,unlabelled,no
 bigquery,6,core,core
 quản lý dữ liệu,2,core,core
-viễn thông cao tần,1,unlabelled,excluded
+viễn thông cao tần,1,unlabelled,no
 data migration,1,core,core
-viễn thông,1,unlabelled,excluded
+viễn thông,1,unlabelled,no
 microsoft excel,8,adjacent,adjacent
-gầm máy,1,unlabelled,excluded
+gầm máy,1,unlabelled,no
 etl/elt logic,1,core,core
-quản lý chiến dịch quảng cáo,1,unlabelled,excluded
-adobe after effects,4,unlabelled,excluded
-penetration testing,1,unlabelled,excluded
-word,83,unlabelled,excluded
+quản lý chiến dịch quảng cáo,1,unlabelled,no
+adobe after effects,4,unlabelled,no
+penetration testing,1,unlabelled,no
+word,83,unlabelled,no
 data warehouse,9,core,core
 analytics,1,adjacent,adjacent
 scikit-learn,4,core,core
 apache airflow,5,core,core
-wire cut,1,unlabelled,excluded
-a/b testing,3,core,excluded
+wire cut,1,unlabelled,no
+a/b testing,3,core,no
 r/sas,1,core,core
-autocad,74,unlabelled,excluded
+autocad,74,unlabelled,no
 json,6,unlabelled,core
 data lakehouse,3,core,core
 spark,20,core,core
 python,106,core,core
 deep learning,6,core,core
-business sense,1,unlabelled,excluded
-phần mềm adobe creative suite,1,unlabelled,excluded
+business sense,1,unlabelled,no
+phần mềm adobe creative suite,1,unlabelled,no
 google sheet,6,adjacent,adjacent
 big data analytics,1,core,core
-facebook,23,unlabelled,excluded
-go,4,unlabelled,excluded
-tháo lắp thiết bị,1,unlabelled,excluded
-quản lý công nợ,1,unlabelled,excluded
+facebook,23,unlabelled,no
+go,4,unlabelled,no
+tháo lắp thiết bị,1,unlabelled,no
+quản lý công nợ,1,unlabelled,no
 airflow,15,core,core
 superset,1,core,core
-no code platforms,1,unlabelled,excluded
+no code platforms,1,unlabelled,no
 phân tích số liệu,3,core,core
-ngân hàng,1,unlabelled,excluded
+ngân hàng,1,unlabelled,no
 google sheets,16,adjacent,adjacent
 r,14,core,core
 tư duy tổng hợp số liệu,1,core,core
 pytorch,17,core,core
 vba,2,adjacent,adjacent
-agile,3,unlabelled,excluded
-bình khí nén,1,unlabelled,excluded
-commercial analysis,1,unlabelled,excluded
+agile,3,unlabelled,no
+bình khí nén,1,unlabelled,no
+commercial analysis,1,unlabelled,no
 ai/ml projects,1,core,core
-học liệu,1,unlabelled,excluded
+học liệu,1,unlabelled,no
 langgraph,9,unlabelled,core
 tableau,27,core,core
 python data libraries,1,core,core
-thiết kế lập trình cho robocon,1,unlabelled,excluded
-nguyên liệu thực phẩm,1,unlabelled,excluded
-aptomat,1,unlabelled,excluded
-phần mềm kế toán misa,4,unlabelled,excluded
+thiết kế lập trình cho robocon,1,unlabelled,no
+nguyên liệu thực phẩm,1,unlabelled,no
+aptomat,1,unlabelled,no
+phần mềm kế toán misa,4,unlabelled,no
 data analysis tools,1,core,core
 sap,6,unlabelled,adjacent
 đối soát dữ liệu,2,core,adjacent
 apache kafka,4,core,core
-tin học văn phòng,117,excluded,excluded
+tin học văn phòng,117,excluded,no
 huggingface,1,unlabelled,core
 bi,5,core,core
-appsheet,1,unlabelled,excluded
+appsheet,1,unlabelled,no
 numpy,4,core,core
-c#,8,unlabelled,excluded
+c#,8,unlabelled,no
 postgresql,15,core,core
 code python,1,core,adjacent
-hackathon,1,unlabelled,excluded
-giảng dạy,1,unlabelled,excluded
+hackathon,1,unlabelled,no
+giảng dạy,1,unlabelled,no
