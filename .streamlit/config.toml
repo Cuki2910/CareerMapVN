@@ -1,5 +1,31 @@
 [theme]
-primaryColor = "#2a78d6"
+base = "dark"
+primaryColor = "#ffaa33"
+backgroundColor = "#0d0d0d"
+secondaryBackgroundColor = "#181715"
+textColor = "#faf7f2"
+linkColor = "#ffaa33"
+linkUnderline = false
+borderColor = "#26231f"
+dataframeBorderColor = "#26231f"
+dataframeHeaderBackgroundColor = "#141311"
+dataframeHeaderTextColor = "#a69f94"
+codeBackgroundColor = "#201e1b"
+codeTextColor = "#ffd580"
+font = "Manrope:https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap"
+baseRadius = "0.75rem"
+buttonRadius = "0.5rem"
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 800
+showWidgetBorder = true
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#141311"
+secondaryBackgroundColor = "#12110f"
+borderColor = "#26231f"
+showWidgetBorder = true
 
 [browser]
 gatherUsageStats = false
