@@ -1,0 +1,31 @@
+Role,Skill,Industries,Lowest,Highest,Adjusted p,VietJobs only
+marketing_digital,A/B testing,7,5% hospitality tourism (n=20),40% tech software telecom (n=67),0.0004097,0.0002287
+marketing_digital,LLM / GenAI,7,9% tech software telecom (n=67),42% real estate construction (n=24),0.01444,0.001569
+ba,SQL,2,17% tech software telecom (n=77),50% banking finance insurance (n=22),0.02672,
+marketing_digital,Google Analytics,7,37% tech software telecom (n=67),80% hospitality tourism (n=20),0.02672,0.1188
+software_it,SQL,2,79% tech software telecom (n=173),94% banking finance insurance (n=35),0.2686,0.3404
+operations_supply_chain,Power BI,2,16% manufacturing industrial (n=31),44% ecommerce retail fmcg (n=25),0.2686,0.1184
+operations_supply_chain,VBA / Macro,2,4% ecommerce retail fmcg (n=25),23% manufacturing industrial (n=31),0.4781,0.4531
+software_it,Python,2,11% banking finance insurance (n=35),25% tech software telecom (n=173),0.4908,0.2436
+operations_supply_chain,Dashboard & visualization,2,3% manufacturing industrial (n=31),16% ecommerce retail fmcg (n=25),0.5998,0.5763
+ba,Python,2,1% tech software telecom (n=77),9% banking finance insurance (n=22),0.5998,
+marketing_digital,Looker / Data Studio,7,0% real estate construction (n=24),18% education (n=45),0.5998,0.4531
+finance_accounting,Forecasting,2,0% manufacturing industrial (n=22),14% ecommerce retail fmcg (n=28),0.5998,
+marketing_digital,Tag Manager,7,0% real estate construction (n=24),15% hospitality tourism (n=20),0.6572,0.483
+da_bi,Excel (advanced),2,15% banking finance insurance (n=34),29% ecommerce retail fmcg (n=28),0.6582,
+operations_supply_chain,Excel (advanced),2,24% ecommerce retail fmcg (n=25),39% manufacturing industrial (n=31),0.6974,0.4533
+software_it,Machine learning,2,9% banking finance insurance (n=35),16% tech software telecom (n=173),0.6974,
+finance_accounting,Power BI,2,21% ecommerce retail fmcg (n=28),36% manufacturing industrial (n=22),0.6974,
+finance_accounting,SQL,2,4% ecommerce retail fmcg (n=28),14% manufacturing industrial (n=22),0.7285,
+operations_supply_chain,SQL,2,6% manufacturing industrial (n=31),16% ecommerce retail fmcg (n=25),0.7505,0.9012
+da_bi,Power BI,2,38% banking finance insurance (n=34),50% ecommerce retail fmcg (n=28),0.752,
+da_bi,Python,2,29% banking finance insurance (n=34),39% ecommerce retail fmcg (n=28),0.8339,
+software_it,NoSQL,2,29% tech software telecom (n=173),34% banking finance insurance (n=35),0.9074,0.823
+software_it,AWS,2,16% tech software telecom (n=173),20% banking finance insurance (n=35),0.9082,1
+finance_accounting,Excel (advanced),2,64% manufacturing industrial (n=22),71% ecommerce retail fmcg (n=28),0.9734,
+finance_accounting,Dashboard & visualization,2,14% manufacturing industrial (n=22),14% ecommerce retail fmcg (n=28),1,
+da_bi,Dashboard & visualization,2,38% banking finance insurance (n=34),43% ecommerce retail fmcg (n=28),1,
+da_bi,SQL,2,54% ecommerce retail fmcg (n=28),56% banking finance insurance (n=34),1,
+ba,Machine learning,2,5% banking finance insurance (n=22),6% tech software telecom (n=77),1,
+ba,Power BI,2,6% tech software telecom (n=77),9% banking finance insurance (n=22),1,
+ba,Data modeling,2,6% tech software telecom (n=77),9% banking finance insurance (n=22),1,

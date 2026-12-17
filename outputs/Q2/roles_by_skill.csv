@@ -1,0 +1,13 @@
+Skill,Postings,Most common roles
+Google Analytics,230,"marketing_digital (211), sales_business (9), software_it (5)"
+SQL,208,"software_it (59), da_bi (54), de (19)"
+LLM / GenAI,194,"marketing_digital (88), sales_business (25), ai_applied (19)"
+Power BI,164,"da_bi (45), operations_supply_chain (27), finance_accounting (25)"
+Excel (advanced),147,"finance_accounting (57), operations_supply_chain (26), da_bi (23)"
+Dashboard & visualization,120,"da_bi (42), marketing_digital (16), operations_supply_chain (11)"
+Python,113,"da_bi (32), ds_ml_ai (23), software_it (13)"
+Machine learning,63,"ds_ml_ai (17), de (13), software_it (9)"
+Data governance & quality,60,"da_bi (18), de (12), dba_governance (10)"
+Statistics,60,"da_bi (14), engineering_manufacturing (13), quant_risk (6)"
+A/B testing,57,"marketing_digital (48), da_bi (3), quant_risk (2)"
+NoSQL,40,"software_it (23), de (8), dba_governance (3)"

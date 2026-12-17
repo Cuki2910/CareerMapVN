@@ -1,0 +1,11 @@
+Industry,Postings,Share that are data roles,Most common roles
+ecommerce retail fmcg,271,0.133,"marketing_digital (124), sales_business (32), da_bi (28)"
+banking finance insurance,187,0.599,"software_it (35), da_bi (34), ba (22)"
+manufacturing industrial,141,0.191,"operations_supply_chain (31), engineering_manufacturing (28), finance_accounting (22)"
+media marketing agency,113,0.088,"marketing_digital (74), ai_applied (11), da_bi (9)"
+education,80,0.062,"marketing_digital (45), research_education (10), sales_business (8)"
+real estate construction,78,0.218,"marketing_digital (24), sales_business (11), engineering_manufacturing (11)"
+healthcare pharma,49,0.245,"marketing_digital (24), da_bi (10), operations_supply_chain (4)"
+consulting outsourcing services,42,0.310,"software_it (9), da_bi (6), marketing_digital (4)"
+logistics transport,41,0.488,"da_bi (13), operations_supply_chain (11), ba (4)"
+hospitality tourism,38,0.079,"marketing_digital (20), finance_accounting (8), quant_risk (2)"
