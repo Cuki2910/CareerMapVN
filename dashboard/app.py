@@ -92,7 +92,8 @@ Kinh nghiệm: 2 năm tại một công ty thương mại điện tử.
 - Phân tích A/B test cho chiến dịch khuyến mãi; dùng Google Analytics theo dõi hành vi khách hàng.
 Học vấn: Cử nhân Kinh tế, môn Thống kê ứng dụng."""
 
-st.set_page_config(page_title="CareerMapVN", page_icon="📊", layout="wide")
+LOGO_SVG_PATH = HERE / "assets" / "logo-mark.svg"
+st.set_page_config(page_title="CareerMapVN", page_icon=str(LOGO_SVG_PATH), layout="wide")
 
 
 def inject_folio_css():
@@ -130,18 +131,17 @@ def inject_folio_css():
     border-bottom: 1px solid #26231f;
 }
 .folio-mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
-    background: #ffaa33;
-    color: #0d0d0d;
-    font-family: 'Lora', Georgia, serif;
-    font-weight: 700;
-    font-size: 17px;
+    width: 32px;
+    height: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+}
+.folio-mark svg {
+    width: 32px;
+    height: 32px;
+    display: block;
 }
 .folio-brand-title {
     font-family: 'Lora', Georgia, serif;
@@ -679,9 +679,10 @@ prov_options = [ALL] + sorted(PROVINCES, key=lambda p: (-int(prov_counts.get(p, 
 
 # ---------- left sidebar rail ----------
 with st.sidebar:
-    st.markdown("""
+    logo_svg = LOGO_SVG_PATH.read_text(encoding="utf-8")
+    st.markdown(f"""
 <div class="folio-brand">
-  <div class="folio-mark">C</div>
+  <div class="folio-mark">{logo_svg}</div>
   <div class="folio-brand-title">CareerMapVN</div>
 </div>
 """, unsafe_allow_html=True)
