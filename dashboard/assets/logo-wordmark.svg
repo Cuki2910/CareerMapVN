@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 72" width="300" height="72" role="img" aria-label="CareerMapVN">
+  <g transform="translate(4, 4)">
+    <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="#141311" stroke="#2d2924" stroke-width="1.5"/>
+    <path d="M 18 43.4 A 11.4 11.4 0 0 0 29.4 32 A 16.6 16.6 0 0 1 46 15.4"
+          fill="none" stroke="#ffaa33" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M 18 48.6 A 16.6 16.6 0 0 0 34.6 32 A 11.4 11.4 0 0 1 46 20.6"
+          fill="none" stroke="#ffd580" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="18" cy="46" r="5.5" fill="#ffaa33" stroke="#141311" stroke-width="2.2"/>
+    <circle cx="32" cy="32" r="5.5" fill="#ffaa33" stroke="#141311" stroke-width="2.2"/>
+    <circle cx="46" cy="18" r="5.5" fill="#ffaa33" stroke="#141311" stroke-width="2.2"/>
+  </g>
+  <text x="82" y="46" fill="#faf7f2" font-family="Lora, Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="-0.4">CareerMapVN</text>
+</svg>
