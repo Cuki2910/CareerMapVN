@@ -86,10 +86,10 @@ def milestones(profile, have, steps):
 
 # Categorical slots 1-8 of the dataviz reference palette; a group's colour is fixed by its position in
 # LANE_ORDER (never by rank), groups past the 8th share neutral grey. Lane names are always printed.
-LANE_COLORS = ["#257de0", "#f47230", "#00a888", "#d28e05", "#e24d8b", "#008a17", "#6a4ce2", "#ec4647"]
+LANE_COLORS = ["#ffaa33", "#5ca4d6", "#46b87b", "#e08e45", "#c973b8", "#3ea89c", "#8f7ce6", "#e05a47"]
 LANE_ORDER = ["programming", "database", "bi_viz", "spreadsheet", "web_product_analytics", "statistics",
               "ml_ai", "data_engineering", "big_data", "cloud", "quant_risk"]
-PHASE_HEAD = ["#9cc3f2", "#5b9be6", "#2a78d6", "#1c5cab"]  # light -> dark blue: later phase = deeper skills
+PHASE_HEAD = ["#26221d", "#593e1b", "#9e671e", "#ffaa33"]  # obsidian -> amber progression: later phase = deeper skills
 
 
 def _lane_color(group):
@@ -114,18 +114,21 @@ def gantt_html(matched, steps, marks, group_of, group_label, hints=None):
     lanes = sorted({group_of.get(k, "other") for _, _, _, items in cols for k, _ in items},
                    key=lambda g: LANE_ORDER.index(g) if g in LANE_ORDER else 99)
     n = len(cols)
-    out = ['<style>.rm{overflow-x:auto;font:13px/1.3 "Source Sans",sans-serif}'
-           f'.rm .g{{display:grid;grid-template-columns:150px repeat({n},minmax(150px,1fr));gap:3px;min-width:{150 + 160 * n}px}}'
-           '.rm .h{padding:8px 6px;text-align:center;font-weight:600;color:#fff;border-radius:3px}'
-           '.rm .h small{display:block;font-weight:400;opacity:.9}'
-           '.rm .l{padding:8px;font-weight:600;border-radius:3px;display:flex;align-items:center}'
-           '.rm .c{background:rgba(128,128,128,.12);border-radius:3px;padding:4px;display:flex;flex-direction:column;gap:3px;min-height:34px}'
-           '.rm .b{padding:5px 8px;border-radius:4px;display:flex;justify-content:space-between;gap:8px}'
-           '.rm .b i{font-style:normal;opacity:.85}.rm .have span::before{content:"\\2713  "}.rm .m{font-size:12px;text-align:center;padding:6px 2px}'
+    out = ['<style>.rm{overflow-x:auto;font:13px/1.35 "Manrope",sans-serif;background:#141311;border:1px solid #26231f;border-radius:10px;padding:12px;color:#faf7f2}'
+           f'.rm .g{{display:grid;grid-template-columns:150px repeat({n},minmax(150px,1fr));gap:4px;min-width:{150 + 160 * n}px}}'
+           '.rm .h{padding:9px 8px;text-align:center;font-weight:600;border-radius:6px;border:1px solid rgba(255,255,255,0.06)}'
+           '.rm .h small{display:block;font-weight:400;opacity:.88}'
+           '.rm .l{padding:8px 10px;font-weight:600;font-size:12px;border-radius:6px;display:flex;align-items:center}'
+           '.rm .l.ms{background:#201e1b;color:#a69f94;border:1px solid #26231f}'
+           '.rm .c{background:#1b1916;border:1px solid #26231f;border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:4px;min-height:38px}'
+           '.rm .b{padding:6px 9px;border-radius:5px;display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:12.5px}'
+           '.rm .b i{font-style:normal;opacity:.85}.rm .have span::before{content:"\\2713  "}'
+           '.rm .m{background:#181715;border:1px solid #26231f;border-radius:6px;color:#a69f94;font-size:12px;text-align:center;padding:7px 4px;display:flex;align-items:center;justify-content:center;gap:4px}'
+           '.rm .m b{color:#ffd580}'
            '</style><div class="rm" role="table" aria-label="Skill roadmap"><div class="g">',
            '<div></div>'] + [f'<div class="h" style="background:{c};color:{_ink(c)}">{e(t)}<small>{e(s)}</small></div>'
                              for t, s, c, _ in cols]
-    out.append('<div class="l">Milestone</div><div class="m">your starting point</div>')
+    out.append('<div class="l ms">Milestone</div><div class="m">your starting point</div>')
     out += [f'<div class="m">★ match {a:.0%} → <b>{b:.0%}</b></div>' for a, b in marks]
     for g in lanes:
         color = _lane_color(g)
