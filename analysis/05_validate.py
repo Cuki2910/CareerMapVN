@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+from statsmodels.stats.proportion import proportion_confint
 
 sys.path.insert(0, str(Path(__file__).parent))
 from importlib import import_module
@@ -91,12 +92,34 @@ def score():
               f"LLM tier accuracy {(gold == pred).mean():.2f}", "",
               "Confusion (rows = gold, cols = LLM):", "", "```\n" + pd.crosstab(gold, pred).to_string() + "\n```", ""]
 
-    # Recall of the rule filter: data-related share among random non-candidates (LLM-labelled).
+    # The first audit informed the filter. Its remaining rows have known labels.
+    if lab.tier.isna().any():
+        sys.exit("some rows are unlabelled; finish step 4 first")
     audit = lab[lab.recall_audit]
+    assert not (audit.prior_audit | audit.is_candidate).any(), "recall audit overlaps a reviewed group"
     n_outside = len(pd.read_parquet(DATA / "jobs.parquet", columns=["id"])) - lab.is_candidate.sum()
-    miss = audit.tier.isin(["A", "B"]).mean()
-    lines.append(f"Rule-filter miss rate (LLM on {len(audit)} random non-candidates): {miss:.1%} "
-                 f"-> ~{miss * n_outside:.0f} of {n_outside} non-candidates may be data-related")
+    prior_outside = lab.prior_audit & ~lab.is_candidate
+    population = n_outside - prior_outside.sum()
+    positive = lab.tier.isin(["A", "B"])
+    known = positive[prior_outside].sum()
+    found = positive[lab.is_candidate].sum()
+    hits = positive[audit.index].sum()
+    if not len(audit) or not found:
+        sys.exit("filter recall needs labelled candidates and an audit sample")
+    missed = known + population * hits / len(audit)
+    original = lab.title_hit | (lab.skill_hits.str.len() > 0)
+    previous_found = positive[original].sum()
+    lo, hi = proportion_confint(hits, len(audit), method="wilson")
+    lines += [f"Independent audit: {hits}/{len(audit)} data-related in a random sample of {population} "
+              f"non-candidates outside the earlier audit. Earlier audit: {known}/{prior_outside.sum()} "
+              "data-related among remaining non-candidates.",
+              f"Estimated rule-filter recall: {found / (found + missed):.1%} "
+              f"({found} candidate positives, ~{missed:.0f} missed; approximate 95% sampling interval "
+              f"{found / (found + known + population * hi):.1%} to {found / (found + known + population * lo):.1%}).",
+              f"Using the same estimated total, original filter recall was "
+              f"{previous_found / (found + missed):.1%} ({previous_found} candidate positives).",
+              f"Estimated exported dataset recall (includes both audits): "
+              f"{positive.sum() / (found + missed):.1%}."]
     (VAL / "report.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
 

@@ -36,7 +36,8 @@ def main():
     raw_vj = len(pd.read_csv(ROOT / "data/raw/VietJobs.csv", usecols=["job_title"]))
     pinned = len((DATA / "crawl_snapshot_ids.txt").read_text().split())
 
-    all_jobs = jobs.merge(labels[["id", "is_candidate", "recall_audit", "tier", "role", "domain"]], on="id", how="left")
+    all_jobs = jobs.merge(labels[["id", "is_candidate", "prior_audit", "recall_audit", "tier", "role", "domain"]],
+                          on="id", how="left")
     flat(data_jobs).to_csv(OUT / "data_jobs.csv", index=False, encoding="utf-8")
     flat(all_jobs).to_csv(OUT / "all_jobs.csv", index=False, encoding="utf-8")
     # Compact, committed copy for the dashboard (Streamlit Cloud cannot run the pipeline).
@@ -58,6 +59,7 @@ def main():
         f"| TopCV crawl rows pinned in crawl_snapshot_ids.txt | {pinned} |",
         f"| unique postings after merging + dedup on (title, description) | {len(jobs)} |",
         f"| rule-filter candidates (step 3) | {int(labels.is_candidate.sum())} |",
+        f"| + earlier audit rows still outside the filter | {int((labels.prior_audit & ~labels.is_candidate).sum())} |",
         f"| + random non-candidates for the recall audit | {int(labels.recall_audit.sum())} |",
         f"| data-related postings (tier A + B) | {len(data_jobs)} |",
         f"| tier A (data roles) | {int((data_jobs.tier == 'A').sum())} |",
