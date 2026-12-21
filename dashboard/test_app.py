@@ -54,18 +54,18 @@ assert list(hubs.loc["Data / BI analyst"]) == [109, 70, 12], hubs
 assert list(hubs.loc["Data engineer"]) == [55, 13, 3], hubs
 
 sidebar_nav("Roles & Industries")
-want = pd.read_csv(OUT / "skills_by_category/data_related_share_by_category.csv", index_col=0)
+want = pd.read_csv(OUT / "Q2/data_related_share_by_category.csv", index_col=0)
 cats = table(lambda d: "group" in d.columns and "IT & digital technology" in set(d.group)).set_index("group")
 assert (cats.share - want.Share).abs().max() < 0.001 and len(cats) == len(want) == 16, cats
 
 sidebar_nav("Skills")
 next(s for s in at.selectbox if s.label == "Compare by").set_value("Job category"); check("compare by category")
 same_shares(table(lambda d: any(c.startswith("IT & digital") for c in d.columns)),
-            OUT / "skills_by_category/skills_by_category.csv")
+            OUT / "Q2/skills_by_category.csv")
 next(s for s in at.selectbox if s.label == "Compare by").set_value("Company industry"); check("compare by industry")
 heat = table(lambda d: any(c.startswith("Education (n=") for c in d.columns))
 assert not [c for c in heat.columns if c.startswith("Unknown")], heat.columns
-same_shares(heat, OUT / "Q2/skills_by_industry.csv", INDUSTRY.get)
+same_shares(heat, OUT / "Q3/skills_by_industry.csv", INDUSTRY.get)
 
 # Jobs abroad: listed on request in Explore Postings, counted nowhere else
 sidebar_nav("Explore Postings")

@@ -52,7 +52,7 @@ GROUP = {
     "grp_cloud": "Cloud (AWS, GCP, Azure)", "grp_quant_risk": "Quant & risk models",
 }
 
-CATEGORY = {  # job category, VietJobs only (same names as scripts/skills_by_category.ipynb)
+CATEGORY = {  # job category, VietJobs only (same names as scripts/Q2.ipynb)
     "công_nghệ_thông_tin_kỹ_thuật_số": "IT & digital technology",
     "marketing_truyền_thông_quảng_cáo_nội_dung": "Marketing, media & content",
     "tài_chính_kế_toán_ngân_hàng_bảo_hiểm": "Finance, accounting, banking & insurance",

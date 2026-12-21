@@ -15,6 +15,7 @@ DATA2010 Data Science Programming project, VinUniversity, Fall 2026.
 |---|---|
 | `crawling/` | TopCV crawler with LLM structured extraction → `data/CareerMapVN_jobs.csv` |
 | `analysis/` | Data pipeline: fetch → clean → filter → LLM labels → skill matrix → export |
+| `scripts/` | Analysis notebooks; need `analysis/requirements.txt` plus `pip install ipykernel` (VS Code) or `jupyter` |
 | `docs/data_pipeline.md` | **How the data pipeline works**: method, decisions, numbers, limitations, usage |
 | `data/` | Datasets and pipeline outputs; see [`data/README.md`](data/README.md) |
 | `upstream/` | Original VietJobs fine-tuning code (LoRA, GPU); not used by CareerMapVN |
@@ -24,7 +25,7 @@ DATA2010 Data Science Programming project, VinUniversity, Fall 2026.
 
 ```bash
 git clone https://github.com/Cuki2910/CareerMapVN.git && cd CareerMapVN
-make docker                    # or: pip install -r analysis/requirements.txt && make test all export
+make docker                    # or: pip install -r analysis/requirements.txt -r dashboard/requirements.txt && make test all export
 ```
 
 The final dataset is written to `data/data_jobs.csv` and its recall-audit sample to `data/recall_audit.csv`;
@@ -210,7 +211,7 @@ salary and a 0/1 skill matrix. Full provenance, data dictionary and limitations:
 make docker                      # -> data/{data_jobs,recall_audit}.csv, data/analysis/export/
 
 # Option 2: local
-pip install -r analysis/requirements.txt
+pip install -r analysis/requirements.txt -r dashboard/requirements.txt   # dashboard deps: `make test` runs its smoke test
 make test all export             # -> data/{data_jobs,recall_audit}.csv, data/analysis/export/{all_jobs.csv, data_quality.md}
 make analysis                    # optional starter analysis -> data/analysis/results/
 ```
