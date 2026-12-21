@@ -184,10 +184,10 @@ Excel, "data analysis") are kept in the matrix but hidden from skill rankings by
 ## Step 6 - Export
 
 Writes the hand-off files (Part B) and `data_quality.md`, which reports row counts at
-each stage, missingness by source, and label provenance. It also writes two compact
-files for the dashboard, `dashboard/data_jobs.csv.gz` and
-`dashboard/market_by_province.csv`, which hold the total ads per province and serve as
-the denominator for "share of all ads".
+each stage, missingness by source, and label provenance. It also writes three compact
+files for the dashboard: `dashboard/data_jobs.csv.gz`, plus `dashboard/market_by_province.csv`
+and `dashboard/market_by_category.csv`, which hold the total ads per province and per job
+category and serve as the denominators for "share of all ads".
 
 ## Validation
 

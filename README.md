@@ -19,7 +19,7 @@ make test
 make dashboard
 ```
 
-Open http://localhost:8501 to explore the map, select a province, compare skills, estimate salaries or try Career Match with the sample CV. The dashboard reads the compact data in `dashboard/`. The optional AI integration is disabled without credentials.
+Open http://localhost:8501 to explore the map, select a province, compare skills, estimate salaries or try Career Match with the sample CV. The dashboard compares regions, roles, industries and job categories using the compact data in `dashboard/`, including `market_by_category.csv`. Its statistics cover 2,582 domestic postings. In Explore Postings, enable **Include jobs abroad** to see all 2,668. The optional AI integration is disabled without credentials.
 
 ## Research questions
 
@@ -30,17 +30,18 @@ Start with [exploratory analysis](scripts/00_eda.ipynb). Each notebook writes it
 | Where are data-related jobs concentrated? | [Q1 · Location](scripts/01_job_distribution.ipynb) | Hà Nội and Hồ Chí Minh City lead the province counts. Multi-location ads can count in both. |
 | How does skill demand vary by industry? | [Q2 · Industry](scripts/02_skills_by_industry.ipynb) | SQL appears in 44% of the tech, software and telecom sample. The comparison excludes jobs with unknown industry. |
 | How common are data-related jobs in each occupational category, and which skills do they require? | [Q3 · Category](scripts/03_skills_by_category.ipynb) | Among domestic VietJobs ads, 31.6% of IT ads and 17.3% of marketing ads met the criteria. TopCV lacks category labels. |
+| How does experience relate to advertised salary? | [Q4 · Salary](scripts/04_salary.ipynb) | Compare regression predictions and residuals for jobs with disclosed pay. |
 
 ## Reproduce the results
 
 - `make data` rebuilds the tables in [data/analysis/export](data/analysis/export/) and refreshes the dashboard data.
-- `make analysis` includes that step, runs the descriptive and salary analyses in [analysis](analysis/), then executes all four notebooks. Executed copies, supplementary tables and the salary model summary go to `data/analysis/results/`.
+- `make analysis` includes that step, runs the descriptive and salary analyses in [analysis](analysis/), then executes all five notebooks. Executed copies, supplementary tables and the salary model summary go to `data/analysis/results/`.
 - `make validation-report` compares the cached labels with the two human annotations.
 - [Crawler instructions](crawling/README.md) cover optional collection. Keep the pinned snapshot for reproduction.
 
 ## Contributions
 
-The [commit history](https://github.com/Cuki2910/CareerMapVN/commits/main/) records work by Đặng Tuấn Kiệt on collection, preparation and the dashboard, Phan Minh Duc on EDA and location analysis, and dung2929 on EDA and skills by industry and category.
+The [commit history](https://github.com/Cuki2910/CareerMapVN/commits/main/) records work by Đặng Tuấn Kiệt on collection, preparation and the dashboard, Phan Minh Duc on EDA, location and salary analysis, and dung2929 on EDA and skills by industry and category.
 
 ## Credits and license
 

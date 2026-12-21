@@ -49,6 +49,10 @@ def main():
     prov.groupby(["provinces", "source"]).size().rename("n_postings").reset_index() \
         .rename(columns={"provinces": "province"}) \
         .to_csv(ROOT / "dashboard/market_by_province.csv", index=False, encoding="utf-8")
+    # All VietJobs postings in Vietnam per job category (TopCV has none); same "abroad" rule as dashboard/app.py.
+    vn_only = jobs.country.fillna("").isin(["", "Việt Nam"]) & jobs.provinces.map(lambda p: list(p) != ["Nước ngoài"])
+    jobs[vn_only & jobs.source.eq("vietjobs")].groupby("category").size().rename("n_postings").reset_index() \
+        .to_csv(ROOT / "dashboard/market_by_category.csv", index=False, encoding="utf-8")
 
     vn = all_jobs.regions.map(lambda r: "Nước ngoài" not in r)
     md = [

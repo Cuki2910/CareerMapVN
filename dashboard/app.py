@@ -1,7 +1,7 @@
 """CareerMapVN dashboard: data roles and data skills in Vietnamese job ads.
 
 Run locally:  streamlit run dashboard/app.py
-Data: dashboard/data_jobs.csv.gz + market_by_province.csv (written by `make export`) and
+Data: dashboard/data_jobs.csv.gz, market_by_province.csv, market_by_category.csv (written by `make export`) and
 vn_provinces.geojson (34 provinces after the 2025 merger, simplified from
 thanglequoc/vietnamese-provinces-database, MIT; includes Hoàng Sa and Trường Sa).
 """
@@ -52,6 +52,25 @@ GROUP = {
     "grp_cloud": "Cloud (AWS, GCP, Azure)", "grp_quant_risk": "Quant & risk models",
 }
 
+CATEGORY = {  # job category, VietJobs only (same names as scripts/03_skills_by_category.ipynb)
+    "công_nghệ_thông_tin_kỹ_thuật_số": "IT & digital technology",
+    "marketing_truyền_thông_quảng_cáo_nội_dung": "Marketing, media & content",
+    "tài_chính_kế_toán_ngân_hàng_bảo_hiểm": "Finance, accounting, banking & insurance",
+    "nhân_sự_hành_chính_pháp_chế_tư_vấn": "HR, admin, legal & consulting",
+    "giáo_dục_đào_tạo_nghiên_cứu": "Education, training & research",
+    "logistics_vận_tải_chuỗi_cung_ứng": "Logistics, transport & supply chain",
+    "thiết_kế_nghệ_thuật_giải_trí_truyền_hình_báo_chí": "Design, arts, entertainment & press",
+    "kỹ_thuật_điện_điện_tử_viễn_thông": "Electrical, electronics & telecom",
+    "kinh_doanh_bán_hàng_chăm_sóc_khách_hàng": "Sales & customer service",
+    "sản_xuất_lao_động_phổ_thông_cơ_khí": "Production, manual work & mechanics",
+    "nông_nghiệp_năng_lượng_môi_trường": "Agriculture, energy & environment",
+    "ngôn_ngữ_dịch_thuật": "Languages & translation",
+    "xây_dựng_kiến_trúc_bất_động_sản": "Construction, architecture & real estate",
+    "du_lịch_nhà_hàng_khách_sạn_dịch_vụ": "Tourism, restaurants, hotels & services",
+    "y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học": "Healthcare, pharma & biotech",
+    "nhóm_nghề_khác": "Other jobs",
+}
+
 AMBER = "#ffaa33"
 AMBER_SOFT = "#ffd580"
 INK = "#faf7f2"
@@ -73,6 +92,10 @@ SOURCES = {"vietjobs": "VietJobs (Jul–Oct 2025)", "topcv_crawl": "TopCV crawl 
 SOURCE_ALL = "All sources"
 NOT_CONCRETE = {"sk_Excel", "sk_Google Sheets", "sk_Data analysis (generic)"}
 GRID = "#26231f"
+HUB_COLOR = {"Hà Nội": "#8f7ce6", "Hồ Chí Minh": "#3aa872", "Other provinces": "#4a453d"}  # validated on PANEL
+# Locations the pipeline could not map to a province (same fix as scripts/01_job_distribution.ipynb).
+FIX_PROVINCE = {"ho chi minh city": ("Hồ Chí Minh", "Hồ Chí Minh"), "ngọc lặc": ("Thanh Hóa", "Miền Bắc"),
+                "cái răng": ("Cần Thơ", "Miền Nam")}
 AI_PER_SESSION = 4
 EXPLORE_ITEMS = [
     ("map", "Map", ":material/map:"),
@@ -349,11 +372,17 @@ inject_folio_css()
 def load():
     df = pd.read_csv(HERE / "data_jobs.csv.gz", dtype={"id": str})
     skills = [c for c in df.columns if c.startswith("sk_")]
+    for place, (prov, region) in FIX_PROVINCE.items():
+        df.loc[df.provinces.isna() & df.location.str.lower().str.strip().eq(place), ["provinces", "regions"]] = prov, region
+    # Same rule as scripts/01_job_distribution.ipynb; a missing country is always a Vietnamese province.
+    df["country"] = df.country.fillna("Việt Nam")
+    df["abroad"] = df.country.ne("Việt Nam") | df.provinces.eq("Nước ngoài")
     df["region_list"] = df.regions.fillna("").map(lambda s: [r for r in s.split("; ") if r])
     df["province_list"] = df.provinces.fillna("").map(lambda s: [p for p in s.split("; ") if p])
     df["tier_label"] = df.tier.map(TIER)
     df["role_label"] = df.role.map(ROLE).fillna(df.role)
     df["domain_label"] = df.domain.map(DOMAIN).fillna(df.domain)
+    df["category_label"] = df.category.map(CATEGORY)
     df["source_label"] = df.source.map(SOURCES)
     # VietJobs writes negotiable pay as "0.0 triệu"; show it as the portal does.
     df["salary"] = df.salary.where(df.salary_avg.notna() | ~df.salary.fillna("").str.match(r"^0(\.0)? triệu$"),
@@ -361,8 +390,9 @@ def load():
     names = np.array([s[3:] for s in skills])
     df["skill_list"] = [", ".join(names[row == 1]) for row in df[skills].to_numpy()]
     market = pd.read_csv(HERE / "market_by_province.csv")
+    categories = pd.read_csv(HERE / "market_by_category.csv")
     geo = json.loads((HERE / "vn_provinces.geojson").read_text(encoding="utf-8"))
-    return df, market, skills, geo
+    return df, market, categories, skills, geo
 
 
 def region3(regions):
@@ -431,6 +461,20 @@ def show(fig, table, key, height=None, top=58, right=42):
                     config={"displayModeBar": False})
     with st.expander("Table view"):
         st.dataframe(table, hide_index=True, width="stretch")
+
+
+def share_bars(t, title, key, axis, height=None):
+    """Horizontal share bars with a Wilson 95% CI; t is indexed by group with columns n (hits) and total."""
+    t = t.assign(share=t.n / t.total).sort_values("share")
+    t["ci_low"], t["ci_high"] = wilson(t.n, t.total)
+    fig = px.bar(t, x="share", y=t.index, orientation="h", title=title, labels={"share": axis},
+                 error_x=t.ci_high - t.share, error_x_minus=t.share - t.ci_low, custom_data=["n", "total"])
+    fig.update_traces(marker_color=AMBER, error_x_color=MUTED, error_x_thickness=1.2,
+                      hovertemplate="%{y}: %{x:.1%}<br>%{customdata[0]:,} of %{customdata[1]:,} postings<extra></extra>")
+    fig.update_xaxes(tickformat=".0%", rangemode="tozero")
+    fig.update_yaxes(title="")
+    show(fig, t.iloc[::-1].rename(columns={"n": "postings"}).reset_index(names="group").round(4), key,
+         height=height or max(420, 30 * len(t) + 130), top=70, right=20)
 
 
 def million(x):
@@ -602,7 +646,8 @@ def active_filter_chips():
 
 
 # ---------- state & callbacks ----------
-df, market, SKILLS, GEO = load()
+everywhere, market, market_cat, SKILLS, GEO = load()
+df = everywhere[~everywhere.abroad]  # every statistic is about Vietnam; jobs abroad only appear in Explore Postings
 PROVINCES = sorted(f["id"] for f in GEO["features"])
 CONCRETE = [s for s in SKILLS if s not in NOT_CONCRETE]
 
@@ -921,6 +966,39 @@ if page == "map":
                     st.dataframe(prof_tbl, hide_index=True, width="stretch")
                     st.dataframe(mix_tbl, hide_index=True, width="stretch")
 
+    with st.container(border=True):
+        hubs = base.explode("province_list", ignore_index=True)
+        hubs = hubs[hubs.province_list.isin(PROVINCES)]
+        hubs["hub"] = hubs.province_list.where(hubs.province_list.isin(["Hà Nội", "Hồ Chí Minh"]), "Other provinces")
+        in_big2 = hubs.hub.ne("Other provinces").groupby(hubs.tier_label).mean()
+        st.markdown(f"**Which roles are concentrated where?** Hà Nội and Hồ Chí Minh hold "
+                    f"**{hubs.hub.ne('Other provinces').mean():.0%}** of matching postings ("
+                    + ", ".join(f"{in_big2[k]:.0%} of {k.lower()}s" for k in TIER.values() if k in in_big2.index) + ").")
+        kinds = [k for k in TIER.values() if k in in_big2.index]
+        kind = st.radio("Show", kinds, horizontal=True, key="hub_kind") if len(kinds) > 1 else kinds[0]
+        sub = hubs[hubs.tier_label == kind]
+        split = pd.crosstab(sub.role_label, sub.hub).reindex(columns=list(HUB_COLOR), fill_value=0)
+        split = split[split.sum(axis=1) >= 10]
+        split = split.loc[split.sum(axis=1).sort_values().index]
+        if split.empty:
+            st.info("No role has 10 or more matching postings.")
+        else:
+            n = split.sum(axis=1)
+            fig = go.Figure()
+            for hub, colour in HUB_COLOR.items():
+                share = split[hub] / n
+                fig.add_bar(x=share, y=[f"{r} (n={n[r]})" for r in split.index], orientation="h", name=hub,
+                            marker=dict(color=colour, line=dict(color=PANEL, width=2)), customdata=split[hub],
+                            text=[f"{v:.0%}" if v >= 0.06 else "" for v in share], textposition="inside", textangle=0,
+                            insidetextanchor="middle", textfont_color=INK if hub == "Other provinces" else SEAM,
+                            hovertemplate="%{y}<br>" + hub + ": %{x:.0%} (%{customdata:,} postings)<extra></extra>")
+            fig.update_layout(barmode="stack", title=f"Where each role is hired · {kind.lower()}s",
+                              legend=dict(orientation="h", y=-0.14, x=0, traceorder="normal"))
+            fig.update_xaxes(tickformat=".0%", range=[0, 1.01])
+            show(fig, split.iloc[::-1].reset_index(names="role"), "role_hubs", height=34 * len(split) + 160)
+            st.caption("Compares all of Vietnam, so it ignores the selected province but follows the other filters. An ad "
+                       "listing several provinces counts in each. Roles with fewer than 10 postings are hidden.")
+
 # ---------- page: roles & industries ----------
 elif page == "overview":
     if f.empty:
@@ -948,6 +1026,38 @@ elif page == "overview":
                 show(fig, dom_t.rename(columns={"domain_label": "industry", "tier_label": "type"}), "domains",
                      height=max(420, 28 * len(order) + 120), right=24)
 
+        c_left, c_right = st.columns(2, gap="medium")
+        with c_left:
+            with st.container(border=True):
+                known = f[~f.domain.isin(["unknown", "other"])]
+                ind = known.groupby("domain_label").tier.agg(n=lambda s: (s == "A").sum(), total="size")
+                ind = ind[ind.total >= MIN_N]
+                if st.session_state.f_tier != TIER_ALL:
+                    st.info("Set Posting type to All postings to see which industries hire for data roles.")
+                elif len(ind) < 2:
+                    st.info(f"Need at least two industries with {MIN_N}+ matching postings. Loosen the filters.")
+                else:
+                    share_bars(ind, f"Which industries hire for data roles?<br><sup>Share of data-related postings "
+                               f"that are data roles · {scope} · 95% CI</sup>", "data_role_share",
+                               "Share that are data roles", height=620)
+                    st.caption(f"Industries with fewer than {MIN_N} matching postings, or unknown, are hidden.")
+        with c_right:
+            with st.container(border=True):
+                only_a = st.radio("Count", ["Data roles and data-skill jobs", "Data roles only"], horizontal=True,
+                                  key="cat_count") == "Data roles only"
+                vj = df[df.category_label.notna()]
+                cat = market_cat.assign(category=market_cat.category.map(CATEGORY)).set_index("category") \
+                    .rename(columns={"n_postings": "total"})
+                cat["n"] = (vj[vj.tier == "A"] if only_a else vj).category_label.value_counts() \
+                    .reindex(cat.index).fillna(0).astype(int)
+                kind_txt = "data roles" if only_a else "data-related"
+                share_bars(cat, f"How common are {kind_txt} jobs in each job category?<br><sup>"
+                           f"{cat.n.sum() / cat.total.sum():.1%} of all job ads overall · 95% CI</sup>",
+                           "category_share", "Share of all job ads in the category", height=620)
+                st.caption("All of Vietnam, VietJobs ads only (Jul–Oct 2025); TopCV ads have no job category. This chart "
+                           "ignores the sidebar filters." + ("" if only_a else " Shares are probably too low, above all "
+                           "in marketing, where our keyword filter misses the most data-skill jobs."))
+
 # ---------- page: skills ----------
 elif page == "skills":
     if f.empty:
@@ -958,11 +1068,23 @@ elif page == "skills":
             concrete = s1.toggle("Hide generic skills (Excel, Google Sheets)", value=True)
             top_n = s2.slider("Number of skills", 5, 30, 15)
             dims = {"Region": "region3", "Posting type": "tier_label", "Role": "role_label",
-                    "Company industry": "domain_label", "Source": "source_label"}
+                    "Company industry": "domain_label", "Job category": "category_label", "Source": "source_label"}
             dim = s3.selectbox("Compare by", list(dims), index=0)
 
         pool = [s for s in SKILLS if not (concrete and s in NOT_CONCRETE)]
-        sk_left, sk_right = st.columns([1, 1.15], gap="medium")
+        g = f.copy()
+        if dim == "Region":
+            g = g.explode("region_list")
+            g["region3"] = g.region_list.where(g.region_list.isin(["Hà Nội", "Hồ Chí Minh"]), "Other Vietnam")
+            g = g[g.region_list.notna() & (g.region_list != "Nước ngoài")]
+        elif dim == "Company industry":
+            g = g[g.domain != "unknown"]
+        col = dims[dim]
+        sizes = g.groupby(col).size()
+        keep = sizes[sizes >= MIN_N].index
+        # Many long group names (industries, job categories) need the full width; otherwise side by side.
+        sk_left, sk_right = (st.container(), st.container()) if len(keep) > 4 else \
+            st.columns([1, 1.15], gap="medium")
         with sk_left:
             with st.container(border=True):
                 k = f[pool].sum().sort_values(ascending=False).head(top_n)
@@ -981,14 +1103,6 @@ elif page == "skills":
 
         with sk_right:
             with st.container(border=True):
-                g = f.copy()
-                if dim == "Region":
-                    g = g.explode("region_list")
-                    g["region3"] = g.region_list.where(g.region_list.isin(["Hà Nội", "Hồ Chí Minh"]), "Other Vietnam")
-                    g = g[g.region_list.notna() & (g.region_list != "Nước ngoài")]
-                col = dims[dim]
-                sizes = g.groupby(col).size()
-                keep = sizes[sizes >= MIN_N].index
                 if len(keep) < 2:
                     st.info(f"Need at least two groups with {MIN_N}+ postings to compare. Loosen the filters.")
                 else:
@@ -999,16 +1113,64 @@ elif page == "skills":
                     heat_tbl.index = [s[3:] for s in heat_tbl.index]
                     heat_tbl.columns = [f"{c} (n={sizes[c]})" for c in heat_tbl.columns]
                     heat.index = [s[3:] for s in heat.index]
-                    heat.columns = [f"{c}<br><sup>n={sizes[c]:,}</sup>" for c in heat.columns]
+                    wide = len(keep) > 4  # many long group names: groups as rows, skills across the top
+                    if wide:
+                        heat = heat.T
+                        heat.index = [f"{c} (n={sizes[c]:,})" for c in heat.index]
+                    else:
+                        heat.columns = [f"{c}<br><sup>n={sizes[c]:,}</sup>" for c in heat.columns]
                     fig = px.imshow(heat, text_auto=".0%", aspect="auto", color_continuous_scale=SEQ, zmin=0,
                                     title=f"Skill demand by {dim.lower()}",
                                     labels=dict(color="Share", x="", y=""))
                     fig.update_coloraxes(colorbar_tickformat=".0%", colorbar_tickfont=dict(color=MUTED))
-                    fig.update_xaxes(side="top", tickangle=0 if len(keep) <= 4 else -25)
+                    fig.update_xaxes(side="top", tickangle=-35 if wide else 0)
                     fig.update_layout(title=dict(y=0.97, yanchor="top"))
                     show(fig, heat_tbl.reset_index(names="skill").round(3), "heat",
-                         height=max(440, 36 * len(top) + 190), top=112, right=16)
-                    st.caption(f"Groups with fewer than {MIN_N} postings are hidden. Shares are descriptive.")
+                         height=max(440, 36 * (len(keep) if wide else len(top)) + 230), top=150 if wide else 112,
+                         right=16)
+                    st.caption(f"Groups with fewer than {MIN_N} postings are hidden. Shares are descriptive."
+                               + (" Job categories cover VietJobs ads only." if dim == "Job category" else ""))
+                    if dim == "Company industry":
+                        mk = df[(df.role == "marketing_digital") & ~df.domain.isin(["unknown", "other"])]
+                        mk = mk[mk.domain.map(mk.domain.value_counts()) >= 20].groupby("domain_label")
+                        gaps = []
+                        for s in ("A/B testing", "LLM / GenAI"):
+                            v = mk[f"sk_{s}"].mean()
+                            gaps.append(f"{s} is named in {v.max():.0%} of their ads in {v.idxmax()} but "
+                                        f"{v.min():.0%} in {v.idxmin()}")
+                        st.info("**For digital marketers, the industry matters.** " + "; ".join(gaps)
+                                + ". (All of Vietnam. Some of these industries have only about 20 such ads, so treat "
+                                  "the figures as rough.)")
+
+        who = f[~f.domain.isin(["unknown", "tech_software_telecom"])]
+        common = f.loc[f.domain != "unknown", CONCRETE].mean().nlargest(12).index
+        common = [s for s in common if who[s].sum() >= MIN_N]
+        if common and who.role.nunique() > 1:
+            with st.container(border=True):
+                rows = []
+                for s in common:
+                    counts = who.role_label[who[s] == 1].value_counts()
+                    rows.append({"skill": f"{s[3:]} (n={counts.sum()})", "role": counts.index[0],
+                                 "share": counts.iloc[0] / counts.sum()})
+                own = pd.DataFrame(rows).sort_values("share")
+                fig = go.Figure()
+                fig.add_bar(x=own.share, y=own.skill, orientation="h", name="Most common role", marker_color=AMBER,
+                            customdata=own.role, hovertemplate="%{y}<br>%{customdata}: %{x:.0%}<extra></extra>",
+                            text=own.share.map("{:.0%}".format), textposition="inside", insidetextanchor="start",
+                            textfont_color=SEAM)
+                fig.add_bar(x=1 - own.share, y=own.skill, orientation="h", name="All other roles",
+                            marker_color=BORDER_STRONG, hovertemplate="%{y}<br>All other roles: %{x:.0%}<extra></extra>")
+                fig.add_scatter(x=[1.01] * len(own), y=own.skill, mode="text", text=own.role,
+                                textposition="middle right", textfont=dict(color=INK), hoverinfo="skip", showlegend=False)
+                fig.update_layout(barmode="stack", title=f"Who asks for each skill?<br><sup>The role that asks for it "
+                                  f"most often, outside tech · {scope}</sup>",
+                                  legend=dict(orientation="h", y=-0.1, x=0, traceorder="normal"))
+                fig.update_xaxes(tickformat=".0%", range=[0, 1.35], tickvals=[0, .2, .4, .6, .8, 1])
+                fig.update_yaxes(showgrid=False)  # grid lines would run through the role names
+                show(fig, own.iloc[::-1].round(3), "skill_owner", height=34 * len(own) + 170, top=70)
+                st.caption("A long bar means the skill mostly belongs to one job; a short bar means many jobs use it. "
+                           "Tech companies and unknown industries are left out, as are skills with fewer than "
+                           f"{MIN_N} such postings.")
 
 # ---------- page: salary ----------
 elif page == "salary":
@@ -1142,7 +1304,7 @@ elif page == "estimator":
 elif page == "matcher":
     st.markdown(
         '<div class="folio-page-head"><div class="folio-page-h2">Career Match &amp; Learning Roadmap</div>'
-        '<div class="folio-page-sub">Compare your CV or skills with Vietnamese employer demand across all postings. '
+        '<div class="folio-page-sub">Compare your CV or skills with Vietnamese employer demand across all postings in Vietnam. '
         'Processed in memory only; nothing leaves the app unless you tick AI.</div></div>',
         unsafe_allow_html=True,
     )
@@ -1281,7 +1443,14 @@ elif page == "explore":
                     "experience_years": "Experience (yrs)", "skill_list": "Skills detected", "source_label": "Source"}
             e1, e2 = st.columns([3.2, 1.1], gap="medium", vertical_alignment="bottom")
             q = e1.text_input("Search job titles", key="explore_q", placeholder="e.g. data analyst, kế toán, marketing")
-            view = f[f.job_title.str.contains(q, case=False, regex=False, na=False)] if q else f
+            view = f
+            abroad = province == ALL and st.toggle(
+                "Include jobs abroad", help="Mostly US software jobs, few with a salary. They are not counted anywhere else.")
+            if abroad:
+                view = pd.concat([f, filter_base(everywhere[everywhere.abroad])])
+                cols = {"job_title": "Job title", "country": "Country", **cols}
+            if q:
+                view = view[view.job_title.str.contains(q, case=False, regex=False, na=False)]
             out = view[list(cols)].rename(columns=cols)
             e2.download_button("Download CSV", out.to_csv(index=False).encode("utf-8-sig"),
                                "careermapvn_postings.csv", "text/csv", type="primary", width="stretch")
@@ -1316,6 +1485,7 @@ people check a blind sample. Skills come from a 55-entry dictionary with Vietnam
             st.markdown("""
 **Sources.** [VietJobs](https://huggingface.co/datasets/dinhieufam/VietJobs) (48,092 ads, Jul–Oct 2025, pinned
 revision) and ads crawled from TopCV in Nov 2026. Reposted ads are merged, so each posting counts once.
+All statistics cover jobs in Vietnam; jobs abroad can be shown under Explore Postings.
 Province boundaries: 34 provinces after the 2025 merger, from
 [vietnamese-provinces-database](https://github.com/thanglequoc/vietnamese-provinces-database) (MIT).
 """)
