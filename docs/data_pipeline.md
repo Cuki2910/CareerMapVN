@@ -60,7 +60,7 @@ or sales leads ("data có sẵn") are not data-related.
 | 3 Candidates | `analysis/03_candidates.py` | `candidates.parquet` | 3,165 + 300 |
 | 4 Label | `analysis/04_llm_label.py` | `llm_labels.jsonl`, `labels.parquet` | 3,465 |
 | 5 Skills | `analysis/06_skills.py` | `data_jobs.parquet` | 2,222 |
-| 6 Export | `analysis/export.py` | `export/`, `dashboard/` | 2,222 / 38,787 |
+| 6 Export | `analysis/export.py` | `data/data_jobs.csv`, `export/`, `dashboard/` | 2,222 / 38,787 |
 | Validate | `analysis/05_validate.py` | `validation/` | 150 |
 
 ## Step 1 - Fetch the base dataset
@@ -251,7 +251,7 @@ updated `crawl_snapshot_ids.txt` and `llm_labels.jsonl` afterwards.
 
 | You want… | Use |
 |---|---|
-| Data-related postings with skills (main analysis table) | `data/analysis/export/data_jobs.csv` (2,222 rows) |
+| Data-related postings with skills (main analysis table) | `data/data_jobs.csv` (2,222 rows) |
 | Every posting, for "share of the market" denominators | `data/analysis/export/all_jobs.csv` (38,787 rows) |
 | Full text (description, requirements) or list columns | the matching `.parquet` file in `data/analysis/` |
 | Row counts and missingness to quote in the report | `data/analysis/export/data_quality.md` |

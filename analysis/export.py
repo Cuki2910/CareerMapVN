@@ -1,7 +1,7 @@
 """Hand-off for the analysis team: flat CSVs (Python/R/Excel friendly) + a data-quality report.
 
+data/data_jobs.csv     the final dataset: one row per data-related posting (tier A/B), skills as 0/1 sk_* columns
 data/analysis/export/
-  data_jobs.csv        one row per data-related posting (tier A/B), skills as 0/1 sk_* columns
   all_jobs.csv         every deduplicated posting with its label (tier "none" or unlabelled = not data-related)
   data_quality.md      row counts per stage, missingness, parsing coverage, label provenance
 """
@@ -12,6 +12,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/analysis"
 OUT = DATA / "export"
+FINAL = ROOT / "data/data_jobs.csv"  # the team's one final dataset, read by the notebooks in scripts/
 LISTS = ["provinces", "regions", "skill_hits"]
 DROP = ["text", "description", "requirements_text"]  # long text stays in the parquet files
 
@@ -37,7 +38,7 @@ def main():
     pinned = len((DATA / "crawl_snapshot_ids.txt").read_text().split())
 
     all_jobs = jobs.merge(labels[["id", "is_candidate", "recall_audit", "tier", "role", "domain"]], on="id", how="left")
-    flat(data_jobs).to_csv(OUT / "data_jobs.csv", index=False, encoding="utf-8")
+    flat(data_jobs).to_csv(FINAL, index=False, encoding="utf-8")
     flat(all_jobs).to_csv(OUT / "all_jobs.csv", index=False, encoding="utf-8")
     # Compact, committed copy for the dashboard (Streamlit Cloud cannot run the pipeline).
     slim = flat(data_jobs).drop(columns=["benefits", "working_hours", "soft_skills", "qualifications",
@@ -89,7 +90,7 @@ def main():
     ]
     (OUT / "data_quality.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
-    print(f"\nwrote {OUT}/data_jobs.csv ({len(data_jobs)} rows), all_jobs.csv ({len(all_jobs)} rows)")
+    print(f"\nwrote {FINAL} ({len(data_jobs)} rows), {OUT}/all_jobs.csv ({len(all_jobs)} rows)")
 
 
 if __name__ == "__main__":
