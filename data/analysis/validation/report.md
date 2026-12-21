@@ -22,4 +22,7 @@ B      4  47     0
 none   0   1    52
 ```
 
-Rule-filter miss rate (LLM on 300 random non-candidates): 2.3% -> ~831 of 35622 non-candidates may be data-related
+Independent audit: 8/300 data-related in a random sample of 34740 non-candidates outside the earlier audit. Earlier audit: 1/291 data-related among remaining non-candidates.
+Estimated rule-filter recall: 74.1% (2659 candidate positives, ~927 missed; approximate 95% sampling interval 59.7% to 84.9%).
+Using the same estimated total, original filter recall was 61.8% (2215 candidate positives).
+Estimated exported dataset recall (includes both audits): 74.4%.

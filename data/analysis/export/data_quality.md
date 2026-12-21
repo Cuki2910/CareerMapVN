@@ -7,11 +7,12 @@
 | VietJobs raw (HF revision ea14051) | 48092 |
 | TopCV crawl rows pinned in crawl_snapshot_ids.txt | 3347 |
 | unique postings after merging + dedup on (title, description) | 38787 |
-| rule-filter candidates (step 3) | 3165 |
+| rule-filter candidates (step 3) | 3756 |
+| + earlier audit rows still outside the filter | 291 |
 | + random non-candidates for the recall audit | 300 |
-| data-related postings (tier A + B) | 2222 |
-| tier A (data roles) | 545 |
-| tier B (other occupations requiring data skills) | 1677 |
+| data-related postings (tier A + B) | 2668 |
+| tier A (data roles) | 546 |
+| tier B (other occupations requiring data skills) | 2122 |
 
 ## Coverage of parsed fields (all unique postings)
 
@@ -34,11 +35,11 @@ vietjobs          0.289             0.000             0.115           0.007     
 
 ## Label provenance
 
-LLM labels: {('openai', 'cx/gpt-6.2-sol'): 3465}; tier counts {'B': 1677, 'none': 1243, 'A': 545}.
+LLM labels: {('openai', 'cx/gpt-6.2-sol'): 4347}; tier counts {'B': 2122, 'none': 1679, 'A': 546}.
 Human agreement: see data/analysis/validation/report.md once both annotators finish.
 
 ## Known limitations
 
 - Salary is the advertised range midpoint (million VND/month); 'Thoả thuận' postings have no salary.
-- Rule filter is recall-oriented, but tier B is a lower bound (recall audit in labels: 7/300 random non-candidates were data-related).
+- Rule filter is recall-oriented, but tier B is a lower bound (recall audit in labels: 8/300 random non-candidates were data-related).
 - The two sources differ in period (2025 vs 2026) and portal; keep `source` as a control.

@@ -1,8 +1,7 @@
 # CareerMapVN data
 
 This folder holds every dataset used by CareerMapVN: where each one comes from, how
-it is processed, and what the analysis team receives. Everything under
-`data/analysis/` can be rebuilt from a fresh clone with `make all export`, or with
+it is processed, and what the analysis team receives. The analysis tables can be rebuilt from a fresh clone with `make all export`, or with
 `make docker`. No API key is needed for this.
 
 ## 1. Sources
@@ -25,7 +24,7 @@ crawler output must match (see `AGENTS.md`).
 |---|---|---|---|
 | 1 | `analysis/01_fetch.py` | HF → `raw/VietJobs.csv` | Downloads the pinned revision and verifies its sha256 |
 | 2 | `analysis/02_prepare.py` | raw + crawl CSV → `analysis/jobs.parquet` | Unicode NFC and whitespace cleaning. Parses salary to million VND/month (VietJobs `salary_min`/`salary_max` are truncated, so it re-parses the `salary` text; TopCV values given in VND are converted; `0` means unknown). Parses experience to years. Maps location → province (34 provinces after the 2025 merger) → region (`analysis/locations.csv`). Merges reposts that share (title, description): keeps one row, unions their locations, takes the median salary. Builds a stable `id` = sha1(title, description)[:12] |
-| 3 | `analysis/03_candidates.py` | → `candidates.parquet` | Recall-oriented regex on title and skills (`analysis/skills.tsv`). Adds 300 seeded random non-candidates for a recall audit |
+| 3 | `analysis/03_candidates.py` | → `candidates.parquet` | Recall-oriented regex on title and skills (`analysis/skills.tsv`). Includes campaign measurement and AI-use phrases. Preserves the original audit and draws 300 fresh non-candidates for a recall estimate |
 | 4 | `analysis/04_llm_label.py` | → `llm_labels.jsonl`, `labels.parquet` | One LLM labels each candidate's `tier`, `role` and `domain`, validated against a pydantic schema. Labels are cached by (id, prompt hash), so a rerun makes no API calls |
 | 5 | `analysis/05_validate.py` | → `validation/` | Two annotators label 150 blind rows. Reports Cohen's κ and LLM precision/recall |
 | 6 | `analysis/06_skills.py` | → `data_jobs.parquet` | Builds the 0/1 skill matrix for the tier A+B postings |
@@ -38,11 +37,11 @@ analyses for the DA team.
 
 | File | Rows | In git? | Description |
 |---|---|---|---|
-| `export/data_jobs.csv` | 2,222 | no (rebuild) | **Main analysis table**: data-related postings (tier A + B) |
-| `export/all_jobs.csv` | 38,787 | no (rebuild) | All deduplicated postings with labels. Use it for "share of the market" denominators |
-| `export/data_quality.md` | – | no (rebuild) | Row counts at each stage, missingness by source, label provenance |
+| `export/data_jobs.csv` | 2,668 | yes | **Main analysis table**: data-related postings (tier A + B) |
+| `export/all_jobs.csv` | 38,787 | yes | All deduplicated postings with labels. Use it for "share of the market" denominators |
+| `export/data_quality.md` | – | yes | Row counts at each stage, missingness by source, label provenance |
 | `*.parquet` | – | no (rebuild) | Same tables with full text and list columns |
-| `llm_labels.jsonl` | 3,465+ | **yes** | LLM label cache. It is the only non-deterministic input, so it is committed |
+| `llm_labels.jsonl` | 4,347+ | **yes** | LLM label cache. It is the only non-deterministic input, so it is committed |
 | `crawl_snapshot_ids.txt` | 3,347 | **yes** | Freezes which crawl rows are analysed (the crawler keeps appending) |
 | `validation/annotator_{1,2}.csv` | 150 | **yes** | Human validation sheets |
 
@@ -70,7 +69,7 @@ analyses for the DA team.
 - **Salary**: these are advertised ranges. About 29% of VietJobs postings and 53% of
   crawl postings say "Thoả thuận" (negotiable), so salary is missing not at random.
 - **Tier B is a lower bound**: the rule filter misses some postings. The recall
-  audit estimates how many (`export/data_quality.md`). Tier A is close to complete.
+  audit estimates how many (`export/data_quality.md`). The fresh audit found eight tier B postings and zero tier A postings.
 - **Labels** come from one LLM (`labels.parquet: provider, model`). They are checked
   against two human annotators in `validation/report.md`.
 - **The two sources** differ in period (2025 vs 2026) and portal. Keep `source` as
@@ -85,6 +84,4 @@ Commit both the updated `crawl_snapshot_ids.txt` and `llm_labels.jsonl`.
 
 ## 6. Other files
 
-- `continuous/`: resumable crawler state and source records (see `AGENTS.md`).
-- `upstream/data/`: placeholders of the upstream VietJobs
-  fine-tuning code. They are not used by CareerMapVN.
+- `continuous/`: tracked JSON jobs and local crawler state (see `AGENTS.md`).

@@ -41,10 +41,10 @@ or sales leads ("data có sẵn") are not data-related.
                          │  38,787 unique postings
                          ▼
              3 candidates: broad keyword + skill rules
-                         │  3,165 candidates  (+300 random non-candidates for audit)
+                         │  3,756 candidates + 291 earlier audit rows + 300 fresh audit rows
                          ▼
              4 label: one LLM assigns tier / role / company industry
-                         │  545 tier A  +  1,677 tier B
+                         │  546 tier A  +  2,122 tier B
                          ▼
              5 skills: 55-skill dictionary → 0/1 matrix
                          ▼
@@ -57,10 +57,10 @@ or sales leads ("data có sẵn") are not data-related.
 |---|---|---|---|
 | 1 Fetch | `analysis/01_fetch.py` | `data/raw/VietJobs.csv` | 48,092 |
 | 2 Prepare | `analysis/02_prepare.py` | `jobs.parquet` | 38,787 |
-| 3 Candidates | `analysis/03_candidates.py` | `candidates.parquet` | 3,165 + 300 |
-| 4 Label | `analysis/04_llm_label.py` | `llm_labels.jsonl`, `labels.parquet` | 3,465 |
-| 5 Skills | `analysis/06_skills.py` | `data_jobs.parquet` | 2,222 |
-| 6 Export | `analysis/export.py` | `export/`, `dashboard/` | 2,222 / 38,787 |
+| 3 Candidates | `analysis/03_candidates.py` | `candidates.parquet` | 3,756 + 291 + 300 |
+| 4 Label | `analysis/04_llm_label.py` | `llm_labels.jsonl`, `labels.parquet` | 4,347 |
+| 5 Skills | `analysis/06_skills.py` | `data_jobs.parquet` | 2,668 |
+| 6 Export | `analysis/export.py` | `export/`, `dashboard/` | 2,668 / 38,787 |
 | Validate | `analysis/05_validate.py` | `validation/` | 150 |
 
 ## Step 1 - Fetch the base dataset
@@ -120,20 +120,24 @@ Each posting gets a stable `id` (hash of title and description).
 
 - its title matches a broad data-related pattern (data, dữ liệu, BI, analyst, phân tích,
   AI, thống kê, rủi ro, báo cáo, kế hoạch, BA, …), **or**
-- its text mentions any high-signal skill from the skill dictionary (SQL, Python,
-  Power BI, GA4, statistics, ETL, advanced Excel, GenAI tools, …).
+- its text mentions a high-signal dictionary skill (SQL, Python, Power BI, GA4,
+  statistics, ETL, advanced Excel, GenAI tools, …) or a campaign measurement or AI-use
+  phrase (CTR, CPC, CPL, conversion rate in Vietnamese, "đo lường hiệu suất",
+  "sử dụng AI", "ứng dụng AI").
 
 Lead-selling patterns ("data có sẵn", telesales, "nhập liệu") are *flagged* but not
 removed. The LLM makes the final decision.
 
 **Why.** Rules alone cannot tell "phân tích dữ liệu" (data analysis) from "phân tích tài
 chính" (financial analysis), or "data có sẵn" (customer leads) from real data work. The
-rules are therefore deliberately loose: they only shrink 38,787 postings to 3,165 so
+rules are therefore deliberately loose: they shrink 38,787 postings to 3,756 so
 that the more expensive LLM step is affordable. Precision is left to step 4.
 
-**Recall audit.** 300 postings that did **not** pass the filter are drawn at random
-(fixed seed) and labelled too. The share of data-related postings among them estimates
-what the filter misses (see Limitations).
+**Recall audit.** The original 300-row audit informed the added phrases. All 300
+labels are retained, including 9 rows now selected by the filter. A fresh random
+sample of 300 is drawn from the 34,740 remaining postings outside both the filter
+and the original audit. Its positive rate estimates misses in that population.
+The validation report adds the known positives from the earlier audit separately.
 
 ## Step 4 - LLM labelling
 
@@ -159,9 +163,9 @@ with a fixed prompt (`PROMPT` in `analysis/04_llm_label.py`). It returns, per po
   posting id and a hash of the prompt. Re-running needs no API key and gives identical
   labels. Changing the prompt automatically triggers relabelling.
 
-**Result.** Of 3,165 candidates: 545 tier A, 1,670 tier B, 950 none. Most title-matched
-"analysts" in finance turned out to be tier A `quant_risk` or tier B. 108 of the 116
-lead-selling ads flagged in step 3 were correctly rejected.
+**Result.** Of 3,756 candidates: 546 tier A, 2,113 tier B, 1,097 none. Most title-matched
+"analysts" in finance turned out to be tier A `quant_risk` or tier B. 121 of the 130
+lead-selling ads flagged in step 3 were labelled none.
 
 ## Step 5 - Skill matrix
 
@@ -211,9 +215,9 @@ Two team members label them independently. `analysis/05_validate.py score` then 
 - **Advertised salary only.** 31% of postings say "Thoả thuận" (29% of VietJobs, 53% of
   TopCV). Salary results describe ads that disclose pay, which may differ systematically
   from those that do not.
-- **Tier B is a lower bound.** In the recall audit, 7 of 300 random non-candidates were
-  data-related (2.3%, roughly 800 postings if scaled to all non-candidates). Almost all are
-  tier B marketing jobs that measure campaign KPIs. No tier A posting was missed.
+- **Tier B is a lower bound.** In the fresh audit, 8 of 300 postings were labelled tier B: six in
+  marketing and two in operations or supply chain. No tier A posting appeared in this sample.
+  Estimated rule-filter recall is 74.1%; the sampling interval is in the validation report.
 - **LLM labels are not ground truth.** On 150 blind rows labelled by two people, the LLM's
   data-related (A or B) precision is 0.99 and recall 1.00, and tier accuracy is 0.96, but only
   on the 135 rows where the humans agree on tier. Human-human κ is 0.85 for tier and 0.81 for
@@ -251,7 +255,7 @@ updated `crawl_snapshot_ids.txt` and `llm_labels.jsonl` afterwards.
 
 | You want… | Use |
 |---|---|
-| Data-related postings with skills (main analysis table) | `data/analysis/export/data_jobs.csv` (2,222 rows) |
+| Data-related postings with skills (main analysis table) | `data/analysis/export/data_jobs.csv` (2,668 rows) |
 | Every posting, for "share of the market" denominators | `data/analysis/export/all_jobs.csv` (38,787 rows) |
 | Full text (description, requirements) or list columns | the matching `.parquet` file in `data/analysis/` |
 | Row counts and missingness to quote in the report | `data/analysis/export/data_quality.md` |
@@ -272,8 +276,8 @@ The most used columns:
 
 ## Analysis checklist
 
-- **Compare tiers separately.** Tier A has 545 rows, tier B has 1,677. Pooled results are
-  mostly driven by tier B (half of it is marketing).
+- **Compare tiers separately.** Tier A has 546 rows, tier B has 2,122. Pooled results are
+  mostly driven by tier B (46% of tier B is marketing).
 - **Explode list columns** (`provinces`, `regions`) before grouping by place, and say that
   multi-location ads count in each.
 - **Small groups.** Within Vietnam, only Hà Nội, Hồ Chí Minh and Đà Nẵng have more than 30

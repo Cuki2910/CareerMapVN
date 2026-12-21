@@ -4,6 +4,12 @@ A := data/analysis
 # Data-engineering deliverable: the analysis-ready table data/analysis/data_jobs.parquet.
 all: $(A)/data_jobs.parquet
 
+setup:
+	test -x .venv/bin/python || python3 -m venv .venv
+	.venv/bin/python -m pip install -r analysis/requirements.txt -r dashboard/requirements.txt
+
+data: export
+
 data/raw/VietJobs.csv: analysis/01_fetch.py
 	$(PY) analysis/01_fetch.py
 
@@ -23,16 +29,17 @@ $(A)/data_jobs.parquet: analysis/06_skills.py analysis/skills.tsv $(A)/labels.pa
 export: $(A)/data_jobs.parquet
 	$(PY) analysis/export.py
 
-# Starter analysis (owned by the DA team; optional for the data layer).
-analysis: $(A)/data_jobs.parquet
+analysis: export
 	$(PY) analysis/07_analyze.py
 	$(PY) analysis/08_salary.py
+	mkdir -p outputs/01_job_distribution
+	$(PY) -m nbconvert --execute --to notebook --ExecutePreprocessor.kernel_name=python3 --output-dir=$(A)/results scripts/[0-9]*.ipynb
 
 # Human validation: `make validation-sheets`, fill both CSVs, then `make validation-report`.
 validation-sheets: $(A)/labels.parquet
 	$(PY) analysis/05_validate.py sample
 
-validation-report:
+validation-report: $(A)/labels.parquet
 	$(PY) analysis/05_validate.py score
 
 # Deliberately re-pin the crawl snapshot to the current crawler CSV (new rows then need LLM labels).
@@ -50,4 +57,4 @@ dashboard:
 docker:
 	docker build -t careermapvn . && docker run --rm -v "$$(pwd)/$(A)/export:/app/$(A)/export" careermapvn
 
-.PHONY: all export analysis dashboard test validation-sheets validation-report snapshot docker
+.PHONY: setup data all export analysis dashboard test validation-sheets validation-report snapshot docker

@@ -10,3 +10,5 @@ data/analysis/results
 **/__pycache__
 data/analysis/export
 data/analysis/validation
+
+.streamlit/secrets.toml
