@@ -48,6 +48,6 @@ dashboard:
 	$(PY) -m streamlit run dashboard/app.py
 
 docker:
-	docker build -t careermapvn . && docker run --rm -v "$$(pwd)/$(A)/export:/app/$(A)/export" -v "$$(pwd)/data/data_jobs.csv:/app/data/data_jobs.csv" careermapvn
+	docker build -t careermapvn . && docker run --rm -v "$$(pwd)/$(A)/export:/app/$(A)/export" -v "$$(pwd)/data/data_jobs.csv:/app/data/data_jobs.csv" -v "$$(pwd)/data/recall_audit.csv:/app/data/recall_audit.csv" careermapvn
 
 .PHONY: all export analysis dashboard test validation-sheets validation-report snapshot docker

@@ -29,7 +29,7 @@ crawler output must match (see `AGENTS.md`).
 | 4 | `analysis/04_llm_label.py` | → `llm_labels.jsonl`, `labels.parquet` | One LLM labels each candidate's `tier`, `role` and `domain`, validated against a pydantic schema. Labels are cached by (id, prompt hash), so a rerun makes no API calls |
 | 5 | `analysis/05_validate.py` | → `validation/` | Two annotators label 150 blind rows. Reports Cohen's κ and LLM precision/recall |
 | 6 | `analysis/06_skills.py` | → `data_jobs.parquet` | Builds the 0/1 skill matrix for the tier A+B postings |
-| – | `analysis/export.py` | → `../data_jobs.csv`, `export/` | Writes flat CSVs and `data_quality.md` for the analysis team |
+| – | `analysis/export.py` | → `../data_jobs.csv`, `../recall_audit.csv`, `export/` | Writes flat CSVs and `data_quality.md` for the analysis team |
 
 Steps 7–8 (`07_analyze.py`, `08_salary.py`, run with `make analysis`) are starter
 analyses for the DA team.
@@ -39,6 +39,7 @@ analyses for the DA team.
 | File | Rows | In git? | Description |
 |---|---|---|---|
 | `../data_jobs.csv` (`data/data_jobs.csv`) | 2,222 | **yes** (rebuilt by `make export`) | **Main analysis table**: data-related postings (tier A + B) |
+| `../recall_audit.csv` (`data/recall_audit.csv`) | 300 | **yes** (rebuilt by `make export`) | Random postings the rule filter rejected that were labelled anyway (`id`, `job_title`, `source`, `category`, `tier`). Use it to estimate missed data jobs |
 | `export/all_jobs.csv` | 38,787 | no (rebuild) | All deduplicated postings with labels. Use it for "share of the market" denominators |
 | `export/data_quality.md` | – | no (rebuild) | Row counts at each stage, missingness by source, label provenance |
 | `*.parquet` | – | no (rebuild) | Same tables with full text and list columns |

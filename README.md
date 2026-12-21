@@ -27,7 +27,8 @@ git clone https://github.com/Cuki2910/CareerMapVN.git && cd CareerMapVN
 make docker                    # or: pip install -r analysis/requirements.txt && make test all export
 ```
 
-The final dataset is written to `data/data_jobs.csv`; `all_jobs.csv` and `data_quality.md` land in `data/analysis/export/`.
+The final dataset is written to `data/data_jobs.csv` and its recall-audit sample to `data/recall_audit.csv`;
+`all_jobs.csv` and `data_quality.md` land in `data/analysis/export/`.
 No API key is needed: LLM labels are read from the committed cache.
 
 ## Crawler
@@ -206,11 +207,11 @@ salary and a 0/1 skill matrix. Full provenance, data dictionary and limitations:
 
 ```bash
 # Option 1: Docker (no Python setup, no API key)
-make docker                      # -> data/data_jobs.csv, data/analysis/export/
+make docker                      # -> data/{data_jobs,recall_audit}.csv, data/analysis/export/
 
 # Option 2: local
 pip install -r analysis/requirements.txt
-make test all export             # -> data/data_jobs.csv, data/analysis/export/{all_jobs.csv, data_quality.md}
+make test all export             # -> data/{data_jobs,recall_audit}.csv, data/analysis/export/{all_jobs.csv, data_quality.md}
 make analysis                    # optional starter analysis -> data/analysis/results/
 ```
 
