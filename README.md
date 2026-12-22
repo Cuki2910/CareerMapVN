@@ -1,6 +1,6 @@
 # CareerMapVN
 
-[Open the live dashboard](https://careermapvn.streamlit.app) · [Data dictionary](data/README.md) · [Pipeline](docs/data_pipeline.md)
+[Open the live dashboard](https://careermapvn.streamlit.app) · [Final report](report/report.pdf) · [Data dictionary](data/README.md) · [Pipeline](docs/data_pipeline.md)
 
 VinUniversity DATA2010, Fall 2026. Which skills do employers request in Vietnam, and how does demand vary by location, industry and occupation?
 
@@ -36,6 +36,7 @@ Start with [exploratory analysis](scripts/00_eda.ipynb). Each notebook writes it
 
 - `make data` rebuilds the tables in [data/analysis/export](data/analysis/export/) and refreshes the dashboard data.
 - `make analysis` includes that step, runs the descriptive and salary analyses in [analysis](analysis/), then executes all five notebooks. Executed copies, supplementary tables and the salary model summary go to `data/analysis/results/`.
+- `make report` reruns the analysis and renders [report/report.md](report/report.md) to `report/report.pdf` (needs Chrome or Chromium).
 - `make validation-report` compares the cached labels with the two human annotations.
 - [Crawler instructions](crawling/README.md) cover optional collection. Keep the pinned snapshot for reproduction.
 
