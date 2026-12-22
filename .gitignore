@@ -17,3 +17,4 @@ __pycache__/
 /data/soak_*/
 /data/smoke_verified/
 .ipynb_checkpoints/
+report/report.html

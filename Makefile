@@ -50,6 +50,10 @@ test:
 	$(PY) analysis/test_analysis.py
 	$(PY) dashboard/test_app.py
 
+# Final report: rerun every analysis, then render report/report.md -> report/report.pdf.
+report: analysis
+	$(PY) report/build_report.py
+
 # Interactive dashboard (reads dashboard/data_jobs.csv.gz written by `make export`).
 dashboard:
 	$(PY) -m streamlit run dashboard/app.py
@@ -57,4 +61,4 @@ dashboard:
 docker:
 	docker build -t careermapvn . && docker run --rm -v "$$(pwd)/$(A)/export:/app/$(A)/export" careermapvn
 
-.PHONY: setup data all export analysis dashboard test validation-sheets validation-report snapshot docker
+.PHONY: setup data all export analysis report dashboard test validation-sheets validation-report snapshot docker
