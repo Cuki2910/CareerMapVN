@@ -4,7 +4,7 @@
 
 VinUniversity DATA2010, Fall 2026. Which skills do employers request in Vietnam, and how does demand vary by location, industry and occupation?
 
-We combined VietJobs (2025) and TopCV (2026). Of 38,787 distinct postings, 546 were data roles and 2,122 were other jobs requiring data skills. The sources cover different periods and portals, so these counts cannot establish a year-on-year trend.
+We combined VietJobs (2025) and TopCV (2026). Of 38,787 distinct postings, 546 were data roles and 2,122 were other jobs requiring data skills. Both sources come from TopCV, but they cover different periods and were collected differently, so these counts cannot establish a year-on-year trend.
 
 ## Run the pilot
 
@@ -28,9 +28,8 @@ Start with [exploratory analysis](scripts/00_eda.ipynb). Each notebook writes it
 | Question | Notebook | Result for the pinned sample |
 |---|---|---|
 | Where are data-related jobs concentrated? | [Q1 · Location](scripts/01_job_distribution.ipynb) | Hà Nội and Hồ Chí Minh City lead the province counts. Multi-location ads can count in both. |
-| How does skill demand vary by industry? | [Q2 · Industry](scripts/02_skills_by_industry.ipynb) | SQL appears in 44% of the tech, software and telecom sample. The comparison excludes jobs with unknown industry. |
-| How common are data-related jobs in each occupational category, and which skills do they require? | [Q3 · Category](scripts/03_skills_by_category.ipynb) | Among domestic VietJobs ads, 31.6% of IT ads and 17.3% of marketing ads met the criteria. TopCV lacks category labels. |
-| How does experience relate to advertised salary? | [Q4 · Salary](scripts/04_salary.ipynb) | Compare regression predictions and residuals for jobs with disclosed pay. |
+| How common are data-related jobs in each occupational category, and which skills do they require? | [Q2 · Category](scripts/03_skills_by_category.ipynb) | Among domestic VietJobs ads, 31.6% of IT ads and 17.3% of marketing ads met the criteria. TopCV lacks category labels. |
+| How does experience relate to advertised salary? | [Q3 · Salary](scripts/04_salary.ipynb) | Compare regression predictions and residuals for jobs with disclosed pay. |
 
 ## Reproduce the results
 
@@ -42,7 +41,17 @@ Start with [exploratory analysis](scripts/00_eda.ipynb). Each notebook writes it
 
 ## Contributions
 
-The [commit history](https://github.com/Cuki2910/CareerMapVN/commits/main/) records work by Đặng Tuấn Kiệt on collection, preparation and the dashboard, Phan Minh Duc on EDA, location and salary analysis, and dung2929 on EDA and skills by industry and category.
+Group 3, led by Le Huy Dung.
+
+| Member | Role |
+|---|---|
+| Le Huy Dung | Team leader; data analysis: EDA and skills by job category (Q2) |
+| Đặng Tuấn Kiệt | Data engineering: crawler, preparation pipeline and dashboard |
+| Bui Duy Linh | Data engineering: [BERTopic exploration](https://github.com/longlinh123456/dsp_project); annotator 1 in label validation |
+| Phan Minh Duc | Data analysis: EDA, location (Q1) and salary (Q3) |
+| Nguyen Tien Khoi Nguyen | Report and deliverables lead; annotator 2 in label validation |
+
+In the [commit history](https://github.com/Cuki2910/CareerMapVN/commits/main/), dung2929 and dung2903 are both Le Huy Dung.
 
 ## Credits and license
 

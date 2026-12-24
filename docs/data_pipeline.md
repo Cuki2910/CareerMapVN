@@ -76,7 +76,7 @@ upstream file changes, the step stops instead of silently producing different re
 
 **Merge sources.** VietJobs (Jul-Oct 2025) and our own TopCV crawl (Nov 2026) share
 the same column schema. Each row keeps a `source` and `period` column, so analyses can
-control for the one-year gap and the different portal.
+control for the one-year gap and the different collection method (both come from TopCV).
 
 **Freeze the crawl.** The crawler keeps adding rows to `data/CareerMapVN_jobs.csv`. The
 analysis therefore uses only the 3,347 posting ids listed in
@@ -226,8 +226,8 @@ Two team members label them independently. `analysis/05_validate.py score` then 
   use, pivot, BA) that did not follow the README; each is marked in `note`, and the revision
   was made from the README rules, not from the LLM labels.
   Full table: [`data/analysis/validation/report.md`](../data/analysis/validation/report.md).
-- **Two sources, two periods.** VietJobs (2025) and TopCV (2026) differ in time and
-  portal. Keep `source` as a control variable.
+- **Two sources, two periods.** VietJobs (2025) and our TopCV crawl (2026) both come from
+  TopCV but differ in time and collection method. Keep `source` as a control variable.
 - **Multi-location ads** count once in each listed province. The listed location is
   where the ad says the job is, not necessarily where the person will work.
 - **Company domain** is inferred from the ad text and is `unknown` for about a third of

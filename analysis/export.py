@@ -81,13 +81,13 @@ def main():
         "## Label provenance", "",
         f"LLM labels: {labels.groupby(['provider', 'model']).size().to_dict()}; "
         f"tier counts {labels.tier.value_counts().to_dict()}.",
-        "Human agreement: see data/analysis/validation/report.md once both annotators finish.", "",
+        "Human agreement: see data/analysis/validation/report.md (two annotators, 150 rows).", "",
         "## Known limitations", "",
         "- Salary is the advertised range midpoint (million VND/month); 'Thoả thuận' postings have no salary.",
         "- Rule filter is recall-oriented, but tier B is a lower bound (recall audit in labels: "
         f"{int(labels[labels.recall_audit].tier.isin(['A', 'B']).sum())}/{int(labels.recall_audit.sum())} "
         "random non-candidates were data-related).",
-        "- The two sources differ in period (2025 vs 2026) and portal; keep `source` as a control.",
+        "- Both sources come from TopCV but differ in period (2025 vs 2026) and collection method; keep `source` as a control.",
     ]
     (OUT / "data_quality.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))

@@ -36,10 +36,10 @@ vietjobs          0.289             0.000             0.115           0.007     
 ## Label provenance
 
 LLM labels: {('openai', 'cx/gpt-6.2-sol'): 4347}; tier counts {'B': 2122, 'none': 1679, 'A': 546}.
-Human agreement: see data/analysis/validation/report.md once both annotators finish.
+Human agreement: see data/analysis/validation/report.md (two annotators, 150 rows).
 
 ## Known limitations
 
 - Salary is the advertised range midpoint (million VND/month); 'Thoả thuận' postings have no salary.
 - Rule filter is recall-oriented, but tier B is a lower bound (recall audit in labels: 8/300 random non-candidates were data-related).
-- The two sources differ in period (2025 vs 2026) and portal; keep `source` as a control.
+- Both sources come from TopCV but differ in period (2025 vs 2026) and collection method; keep `source` as a control.

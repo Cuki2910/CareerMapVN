@@ -72,8 +72,8 @@ analyses for the DA team.
   audit estimates how many (`export/data_quality.md`). The fresh audit found eight tier B postings and zero tier A postings.
 - **Labels** come from one LLM (`labels.parquet: provider, model`). They are checked
   against two human annotators in `validation/report.md`.
-- **The two sources** differ in period (2025 vs 2026) and portal. Keep `source` as
-  a control variable.
+- **The two sources** both come from TopCV but differ in period (2025 vs 2026) and
+  collection method. Keep `source` as a control variable.
 - **Region** analyses count a multi-location posting once per region.
 
 ## 5. Re-crawling / refreshing

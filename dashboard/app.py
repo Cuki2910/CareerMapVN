@@ -1492,6 +1492,6 @@ Province boundaries: 34 provinces after the 2025 merger, from
         with st.container(border=True):
             st.markdown("""
 **Limits.** Salaries are advertised ranges; about 30–50% of ads hide them. The keyword filter misses some
-data-skill jobs, so their counts are a lower bound. The two sources differ by year and job portal.
+data-skill jobs, so their counts are a lower bound. Both sources come from TopCV but differ by year and collection method.
 """)
     st.caption(f"Full provenance, data dictionary and code: [{REPO}]({REPO}) (see `data/README.md`).")
