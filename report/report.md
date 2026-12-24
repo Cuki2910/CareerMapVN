@@ -24,7 +24,7 @@ Bui Duy Linh - V202502323
 
 Phan Minh Duc - V202502556
 
-Submission date __________________________________
+Submission date December 25th, 2026
 
 **Project repositories**
 
