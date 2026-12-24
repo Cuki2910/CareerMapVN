@@ -1,0 +1,3 @@
+[submodule "scripts/exploration"]
+	path = scripts/exploration
+	url = https://github.com/longlinh123456/dsp_project.git
