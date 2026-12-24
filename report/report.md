@@ -246,8 +246,6 @@ As a tool. We used Claude to help write the data pipeline, the first version of 
 
 As part of the method. One language model labelled 4,347 ads by tier, role and industry. We checked 150 of them against labels made by two team members, and tier accuracy was 0.96 where both people agreed. Language models also turned the pages from our own crawl into structured fields.
 
-The full log of requests, output and changes is in the repository at [add the link once the log is committed].
-
 ### Team contribution statement
 
 Team leader Le Huy Dung (V202502721)
@@ -262,11 +260,9 @@ Team members and assigned roles are listed below.
 | Bui Duy Linh | Data Engineering |
 | Phan Minh Duc | Data Analysis |
 | Le Huy Dung | Data Analysis |
-| Nguyen Tien Khoi Nguyen | Project Report - Deliverable Lead |
+| Nguyen Tien Khoi Nguyen | Deliverables Lead |
 
 ### Individual reflections
-
-Use first person. Each reflection is limited to half a page and 250 words.
 
 ### Individual reflection 1
 
