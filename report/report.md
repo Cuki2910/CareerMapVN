@@ -339,7 +339,7 @@ Pham Dinh, H. (n.d.). VietJobs [Dataset]. Hugging Face. [huggingface.co/datasets
 
 DATA2010 Group 3. (2026). DATA2010 Final Project Group 3 [Project repository, commit 322ffc6]. [github.com/longlinh123456/dsp_project](https://github.com/longlinh123456/dsp_project/tree/322ffc6855297b06170dea262b3dbfdaa930948c)
 
-DATA2010 Group 3. (2026). CareerMapVN [Crawl, analysis and dashboard repository, commit 3015eff]. [github.com/Cuki2910/CareerMapVN](https://github.com/Cuki2910/CareerMapVN/tree/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de)
+DATA2010 Group 3. (2026). CareerMapVN [Crawl, analysis and dashboard repository, commit 702f7d4]. [github.com/Cuki2910/CareerMapVN](https://github.com/Cuki2910/CareerMapVN/tree/702f7d4c99267ff5f12f073ac159ec8872443e9c)
 
 VinUniversity. (2026). DATA2010 Data Science Programming Project: Phase 2 final report and code, and individual reflection [Course guidelines].
 
@@ -353,22 +353,22 @@ VinUniversity. (2026). DATA2010 Data Science Programming Project: Phase 2 final 
 
 ### Source files
 
-**Table 7.** Files behind the numbered notes in the text. Paths are in github.com/Cuki2910/CareerMapVN at commit 3015eff.
+**Table 7.** Files behind the numbered notes in the text. Paths are in github.com/Cuki2910/CareerMapVN at commit 702f7d4.
 
 | Note | What it is | File |
 |---:|---|---|
-| 1 | Crawler | [crawling](https://github.com/Cuki2910/CareerMapVN/tree/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/crawling) |
-| 2 | Data dictionary and dataset provenance | [data/README.md](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/data/README.md) |
-| 3 | Pipeline method, code and inputs | [docs/data_pipeline.md](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/docs/data_pipeline.md) |
-| 4 | Pilot commands | [Makefile](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/Makefile) |
-| 5 | Report build script | [report/build_report.py](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/report/build_report.py) |
-| 6 | Validation instructions and annotation sheets | [data/analysis/validation](https://github.com/Cuki2910/CareerMapVN/tree/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/data/analysis/validation) |
-| 7 | Validation scoring | [analysis/05_validate.py](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/analysis/05_validate.py) |
-| 8 | Location analysis (Section 3) | [scripts/01_job_distribution.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/scripts/01_job_distribution.ipynb) |
-| 9 | Category analysis (Section 4) | [scripts/03_skills_by_category.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/scripts/03_skills_by_category.ipynb) |
-| 10 | Salary models and evaluation (Section 5) | [scripts/04_salary.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/scripts/04_salary.ipynb) |
-| 11 | Streamlit dashboard | [dashboard/app.py](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/dashboard/app.py) |
-| 12 | Dashboard test | [dashboard/test_app.py](https://github.com/Cuki2910/CareerMapVN/blob/3015eff4bc6ca7d0a75fd9718c334a99fb3dd2de/dashboard/test_app.py) |
+| 1 | Crawler | [crawling](https://github.com/Cuki2910/CareerMapVN/tree/702f7d4c99267ff5f12f073ac159ec8872443e9c/crawling) |
+| 2 | Data dictionary and dataset provenance | [data/README.md](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/data/README.md) |
+| 3 | Pipeline method, code and inputs | [docs/data_pipeline.md](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/docs/data_pipeline.md) |
+| 4 | Pilot commands | [Makefile](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/Makefile) |
+| 5 | Report build script | [report/build_report.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/report/build_report.py) |
+| 6 | Validation instructions and annotation sheets | [data/analysis/validation](https://github.com/Cuki2910/CareerMapVN/tree/702f7d4c99267ff5f12f073ac159ec8872443e9c/data/analysis/validation) |
+| 7 | Validation scoring | [analysis/05_validate.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/analysis/05_validate.py) |
+| 8 | Location analysis (Section 3) | [scripts/01_job_distribution.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/scripts/01_job_distribution.ipynb) |
+| 9 | Category analysis (Section 4) | [scripts/03_skills_by_category.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/scripts/03_skills_by_category.ipynb) |
+| 10 | Salary models and evaluation (Section 5) | [scripts/04_salary.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/scripts/04_salary.ipynb) |
+| 11 | Streamlit dashboard | [dashboard/app.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/dashboard/app.py) |
+| 12 | Dashboard test | [dashboard/test_app.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/dashboard/test_app.py) |
 
 ### Reproduction commands
 
@@ -382,13 +382,13 @@ The dashboard uses the checked-in dataset and has province, tier, role and skill
 
 ### Submission reproducibility
 
-The numbers in this report come from commit 3015eff (24 December 2026). The crawl list and the model labels are saved in the repository, so the analysis runs without an API key.
+The numbers in this report come from commit 702f7d4 (25 December 2026). The crawl list and the model labels are saved in the repository, so the analysis runs without an API key.
 
 - Report source and build command: report/report.md, built with make report
 - Exported report: report/report.pdf
 - Data metadata: data/README.md
 - Dashboard: make dashboard runs it on your own computer; the online version is careermapvn.streamlit.app
-- Reviewed analysis commit: 3015eff
+- Reviewed analysis commit: 702f7d4
 
 <div class="pb"></div>
 
