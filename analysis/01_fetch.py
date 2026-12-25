@@ -1,8 +1,14 @@
 """Step 1: download the pinned VietJobs revision and verify its checksum."""
 import hashlib
+import os
 import sys
 import urllib.request
 from pathlib import Path
+
+import certifi
+
+# python.org Python on macOS has no CA certificates until the user installs them.
+os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 
 REVISION = "ea140511b77935704e93d21c2973b72f46d48902"
 URL = f"https://huggingface.co/datasets/dinhieufam/VietJobs/resolve/{REVISION}/VietJobs.csv"

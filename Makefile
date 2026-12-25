@@ -1,10 +1,13 @@
 PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 A := data/analysis
+# Run notebooks with the repo's .venv, not a python3 kernel from the user's own Jupyter setup.
+export JUPYTER_PREFER_ENV_PATH := 1
 
 # Data-engineering deliverable: the analysis-ready table data/analysis/data_jobs.parquet.
 all: $(A)/data_jobs.parquet
 
 setup:
+	@$(PY) -c 'import sys; sys.exit(sys.version_info < (3, 12) and "Python 3.12 or newer is required; found " + sys.version.split()[0] + " at " + sys.executable)'
 	test -x .venv/bin/python || python3 -m venv .venv
 	.venv/bin/python -m pip install -r analysis/requirements.txt -r dashboard/requirements.txt
 
