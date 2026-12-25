@@ -221,7 +221,7 @@ The project could be extended in three ways. First, repeating the crawl every fe
 
 We used AI in two ways: as a tool while building the project, and as part of the method.
 
-**As a tool.** We used Claude to help write the data pipeline, the first version of the dashboard, the pipeline documentation and a first notebook on skills by job category. Of the 52 commits in our repository, 20 credit Claude as co-author. We later rewrote the category notebook, redesigned the dashboard and widened the keyword filter. We also used Claude to plan the work, check this report against the repository and draft parts of the Label validation section and this section. We made the main decisions ourselves. At first we had three ways of finding data-related jobs: Duc’s title and skill patterns, Dung’s skill dictionary, and Kiet’s keyword filter followed by a language model. We settled on Kiet’s method and its Tier A/B definition because it was the most robust. Our other decisions include dropping BERTopic and choosing Model 2 for salary.
+**As a tool.** We used Claude to help write the data pipeline, the first version of the dashboard, the pipeline documentation and a first notebook on skills by job category. We later rewrote the category notebook, redesigned the dashboard and widened the keyword filter. We also used Claude to plan the work, check this report against the repository and draft parts of the Label validation section and this section. We made the main decisions ourselves. At first we had three ways of finding data-related jobs: Duc’s title and skill patterns, Dung’s skill dictionary, and Kiet’s keyword filter followed by a language model. We settled on Kiet’s method and its Tier A/B definition because it was the most robust. Our other decisions include dropping BERTopic and choosing Model 2 for salary.
 
 **As part of the method.** One language model labelled 4,347 ads by tier, role and industry. We checked 150 of them against labels made by two team members, and tier accuracy was 0.96 where both people agreed. Language models also turned the pages from our own crawl into structured fields.
 
@@ -249,7 +249,7 @@ Team leader: Le Huy Dung (V202502721)
 
 **Role and assigned responsibilities.** I was the team leader and a data analyst. I planned our work, hosted team meetings, and took charge of the second research question.
 
-**Specific contribution and evidence.** I did an early exploration of VietJobs and wrote the notebook on skills by job category (376cb23). I moved both to our final dataset (686eda0), added charts (4ad892a), and brought our findings into the redesigned dashboard (2cbe465).
+**Specific contribution and evidence.** I did an early exploration of VietJobs and wrote the notebook on skills by job category (0d0feaa). I moved both to our final dataset (ff632a9), added charts (cb6ecf4), and brought our findings into the redesigned dashboard (a68c46c).
 
 **Challenge and how I handled it.** Duc, Kiet and I had each built a different way to find data-related jobs, so our results could not be compared directly. Mine was a dictionary of data skills. When we compared the three, we chose Kiet's because it was the most robust, so I dropped mine and rewrote my notebooks.
 
@@ -281,7 +281,7 @@ Team leader: Le Huy Dung (V202502721)
 
 **Role and assigned responsibilities.** I was the team's data engineer. I built the crawler, the data pipeline and the dashboard we deployed for the bonus.
 
-**Specific contribution and evidence.** I crawled 3,386 TopCV pages (87b20ff) and wrote the pipeline that merges them with VietJobs into 38,787 ads and labels 2,668 as data-related (4ddb89d). I set up the blind validation and the hand-off table. I built the Streamlit dashboard (15af5a6), deployed it at careermapvn.streamlit.app and tested it against the notebooks. I made 33 of the team's 52 commits. Finally, I chose the design and reviewed it, link: [subframe design](https://app.subframe.com/a762307bb17c/canvas/fdad6228-09b1-4d84-b2f2-e5cc14c11dad/edit).
+**Specific contribution and evidence.** I crawled 3,386 TopCV pages (1fc2d86) and wrote the pipeline that merges them with VietJobs into 38,787 ads and labels 2,668 as data-related (3f9fe1f). I set up the blind validation and the hand-off table. I built the Streamlit dashboard (21c9b0b), deployed it at careermapvn.streamlit.app and tested it against the notebooks. I made 33 of the team's 52 commits. Finally, I chose the design and reviewed it, link: [subframe design](https://app.subframe.com/a762307bb17c/canvas/fdad6228-09b1-4d84-b2f2-e5cc14c11dad/edit).
 
 **Challenge and how I handled it.** I had built crawlers and deployed apps before, so those went smoothly. The harder problems came later. One free LLM provider put 17% of its Tier B labels on ads with no data skill, so I moved to a single model and cached its labels. The crawl kept growing during analysis, so I froze the analysed ads as a list of ids.
 
@@ -313,9 +313,9 @@ Team leader: Le Huy Dung (V202502721)
 
 **Role and assigned responsibilities.** I was the data analyst, and I took charge of 2 questions: “Where are data jobs located” and “How does experience predict salary”
 
-**Specific contribution and evidence.** Ignoring previous commits done on old outdated datasets, I wrote the script (5a0f31c) to analyze and visualize where data jobs are concentrated.
+**Specific contribution and evidence.** Ignoring previous commits done on old outdated datasets, I wrote the script (77a260f) to analyze and visualize where data jobs are concentrated.
 
-Then, I wrote the script (50ced22) answering “how does experience predict salary?”
+Then, I wrote the script (9d27a53) answering “how does experience predict salary?”
 
 I tested 5 different models: Linear, Multiple Linear, Log-linear, Quadratic Multiple Linear, and Interaction (see if change in salary for core data jobs is steeper or not).
 
@@ -339,7 +339,7 @@ Pham Dinh, H. (n.d.). VietJobs [Dataset]. Hugging Face. [huggingface.co/datasets
 
 DATA2010 Group 3. (2026). DATA2010 Final Project Group 3 [Project repository, commit bc460c6; run on the crawled dataset saved in commit 41ce3d3]. [github.com/longlinh123456/dsp_project](https://github.com/longlinh123456/dsp_project/tree/bc460c686c16ba1b288df60cac8430925c3c2e74)
 
-DATA2010 Group 3. (2026). CareerMapVN [Crawl, analysis and dashboard repository, commit 702f7d4]. [github.com/Cuki2910/CareerMapVN](https://github.com/Cuki2910/CareerMapVN/tree/702f7d4c99267ff5f12f073ac159ec8872443e9c)
+DATA2010 Group 3. (2026). CareerMapVN [Crawl, analysis and dashboard repository, commit 6074706]. [github.com/Cuki2910/CareerMapVN](https://github.com/Cuki2910/CareerMapVN/tree/6074706b69187d7580c6212cb921f4176c9ca50d)
 
 VinUniversity. (2026). DATA2010 Data Science Programming Project: Phase 2 final report and code, and individual reflection [Course guidelines].
 
@@ -353,22 +353,22 @@ VinUniversity. (2026). DATA2010 Data Science Programming Project: Phase 2 final 
 
 ### Source files
 
-**Table 7.** Files behind the numbered notes in the text. Paths are in github.com/Cuki2910/CareerMapVN at commit 702f7d4.
+**Table 7.** Files behind the numbered notes in the text. Paths are in github.com/Cuki2910/CareerMapVN at commit 6074706.
 
 | Note | What it is | File |
 |---:|---|---|
-| 1 | Crawler | [crawling](https://github.com/Cuki2910/CareerMapVN/tree/702f7d4c99267ff5f12f073ac159ec8872443e9c/crawling) |
-| 2 | Data dictionary and dataset provenance | [data/README.md](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/data/README.md) |
-| 3 | Pipeline method, code and inputs | [docs/data_pipeline.md](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/docs/data_pipeline.md) |
-| 4 | Pilot commands | [Makefile](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/Makefile) |
-| 5 | Report build script | [report/build_report.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/report/build_report.py) |
-| 6 | Validation instructions and annotation sheets | [data/analysis/validation](https://github.com/Cuki2910/CareerMapVN/tree/702f7d4c99267ff5f12f073ac159ec8872443e9c/data/analysis/validation) |
-| 7 | Validation scoring | [analysis/05_validate.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/analysis/05_validate.py) |
-| 8 | Location analysis (Section 3) | [scripts/01_job_distribution.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/scripts/01_job_distribution.ipynb) |
-| 9 | Category analysis (Section 4) | [scripts/03_skills_by_category.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/scripts/03_skills_by_category.ipynb) |
-| 10 | Salary models and evaluation (Section 5) | [scripts/04_salary.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/scripts/04_salary.ipynb) |
-| 11 | Streamlit dashboard | [dashboard/app.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/dashboard/app.py) |
-| 12 | Dashboard test | [dashboard/test_app.py](https://github.com/Cuki2910/CareerMapVN/blob/702f7d4c99267ff5f12f073ac159ec8872443e9c/dashboard/test_app.py) |
+| 1 | Crawler | [crawling](https://github.com/Cuki2910/CareerMapVN/tree/6074706b69187d7580c6212cb921f4176c9ca50d/crawling) |
+| 2 | Data dictionary and dataset provenance | [data/README.md](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/data/README.md) |
+| 3 | Pipeline method, code and inputs | [docs/data_pipeline.md](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/docs/data_pipeline.md) |
+| 4 | Pilot commands | [Makefile](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/Makefile) |
+| 5 | Report build script | [report/build_report.py](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/report/build_report.py) |
+| 6 | Validation instructions and annotation sheets | [data/analysis/validation](https://github.com/Cuki2910/CareerMapVN/tree/6074706b69187d7580c6212cb921f4176c9ca50d/data/analysis/validation) |
+| 7 | Validation scoring | [analysis/05_validate.py](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/analysis/05_validate.py) |
+| 8 | Location analysis (Section 3) | [scripts/01_job_distribution.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/scripts/01_job_distribution.ipynb) |
+| 9 | Category analysis (Section 4) | [scripts/03_skills_by_category.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/scripts/03_skills_by_category.ipynb) |
+| 10 | Salary models and evaluation (Section 5) | [scripts/04_salary.ipynb](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/scripts/04_salary.ipynb) |
+| 11 | Streamlit dashboard | [dashboard/app.py](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/dashboard/app.py) |
+| 12 | Dashboard test | [dashboard/test_app.py](https://github.com/Cuki2910/CareerMapVN/blob/6074706b69187d7580c6212cb921f4176c9ca50d/dashboard/test_app.py) |
 
 ### Reproduction commands
 
@@ -382,13 +382,13 @@ The dashboard uses the checked-in dataset and has province, tier, role and skill
 
 ### Submission reproducibility
 
-The numbers in this report come from commit 702f7d4 (25 December 2026). The crawl list and the model labels are saved in the repository, so the analysis runs without an API key.
+The numbers in this report come from commit 6074706 (25 December 2026). The crawl list and the model labels are saved in the repository, so the analysis runs without an API key.
 
 - Report source and build command: report/report.md, built with make report
 - Exported report: report/report.pdf
 - Data metadata: data/README.md
 - Dashboard: make dashboard runs it on your own computer; the online version is careermapvn.streamlit.app
-- Reviewed analysis commit: 702f7d4
+- Reviewed analysis commit: 6074706
 
 <div class="pb"></div>
 
