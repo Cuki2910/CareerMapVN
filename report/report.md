@@ -61,7 +61,7 @@ Both sources come from TopCV, so our results describe the job market reflected t
 
 ### Early exploration with BERTopic
 
-A major concern of the team when starting the project is the number of data or data-related job advertisements in the VietJobs dataset. If the number of ads is too low, the reliability of later analyses would be significantly decreased. Therefore, the team used topic modelling with BERTopic as a first look at the job domain distribution of the dataset. We concatenated the title, description and technical skills of each ad, tokenized the text with underthesea, then used the F2LLM model to embed the text before feeding both the texts and embeddings to BERTopic. BERTopic outputted 1,612 topics, the largest related to accounting with about 500 ads and classified 8,702 ads (18.1%) as outliers. The 30 topics most closely related with the keyword “data” (according to the keyword search feature of BERTopic) only consisted of 493 ads, prompting the team to obtain more data job ads via additional crawling. Performing the same analysis on the additional crawled dataset yielded another 565 data-related ads, which, combined with the original ads, results in a total of over 1,000 ads. We determine this to be a sufficient sample for analysis.
+A major concern of the team when starting the project is the number of data or data-related job advertisements in the VietJobs dataset. If the number of ads is too low, the reliability of later analyses would be significantly decreased. Therefore, the team used topic modelling with BERTopic as a first look at the job domain distribution of the dataset. We concatenated the title, description and technical skills of each ad, tokenized the text with underthesea, then used the F2LLM model to embed the text before feeding both the texts and embeddings to BERTopic. BERTopic outputted 1,561 topics, the largest related to accounting with 1,279 ads and classified 9,671 ads (20.1%) as outliers. The 30 topics most closely related with the keyword “data” (according to the keyword search feature of BERTopic) only consisted of 439 ads, prompting the team to obtain more data job ads via additional crawling. Performing the same analysis on the additional crawled dataset yielded another 565 data-related ads, which, combined with the original ads, results in a total of over 1,000 ads. We determine this to be a sufficient sample for analysis.
 
 ### Main analysis pipeline
 
@@ -337,7 +337,7 @@ VinNLP. (2026). VietJobs [Source repository and extraction code]. [github.com/Vi
 
 Pham Dinh, H. (n.d.). VietJobs [Dataset]. Hugging Face. [huggingface.co/datasets/dinhieufam/VietJobs](https://huggingface.co/datasets/dinhieufam/VietJobs)
 
-DATA2010 Group 3. (2026). DATA2010 Final Project Group 3 [Project repository, commit 322ffc6]. [github.com/longlinh123456/dsp_project](https://github.com/longlinh123456/dsp_project/tree/322ffc6855297b06170dea262b3dbfdaa930948c)
+DATA2010 Group 3. (2026). DATA2010 Final Project Group 3 [Project repository, commit bc460c6; run on the crawled dataset saved in commit 41ce3d3]. [github.com/longlinh123456/dsp_project](https://github.com/longlinh123456/dsp_project/tree/bc460c686c16ba1b288df60cac8430925c3c2e74)
 
 DATA2010 Group 3. (2026). CareerMapVN [Crawl, analysis and dashboard repository, commit 702f7d4]. [github.com/Cuki2910/CareerMapVN](https://github.com/Cuki2910/CareerMapVN/tree/702f7d4c99267ff5f12f073ac159ec8872443e9c)
 
